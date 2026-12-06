@@ -2,6 +2,47 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#163b49"><title>Solstice — Island Coin Hunt</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#173e49;color:#fff4df;font-family:system-ui,sans-serif;touch-action:none}#stage{position:fixed;inset:0}canvas{display:block}.hud{position:fixed;z-index:2;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.brand,.score,.hint{padding:9px 14px;border:1px solid #ffffff38;border-radius:24px;background:#102e3bbd;backdrop-filter:blur(10px);box-shadow:0 5px 20px #001b2530}.brand{font:20px Georgia,serif;letter-spacing:.14em}.score{font-size:12px;letter-spacing:.12em}.score b{color:#ffd36e;font:23px Georgia,serif;margin-left:7px}.stats{position:fixed;z-index:2;top:70px;left:20px;display:flex;gap:8px;pointer-events:none}.stat{padding:7px 11px;border-radius:16px;background:#102e3bbd;border:1px solid #ffffff30;font-size:12px;color:#f4dfc2}.stat strong{color:#ffdc91;font-variant-numeric:tabular-nums}.dashstat{min-width:92px}.dashstat strong{color:#8de9ed}.zoneStat strong{color:#8de9ed}.airStat strong{color:#8de9ed}.bossHud{display:none;position:fixed;z-index:3;top:126px;left:50%;transform:translateX(-50%);width:min(310px,72vw);padding:8px 12px;border:1px solid #ffffff55;border-radius:14px;background:#102e3bdc;text-align:center;font-size:11px;letter-spacing:.12em}.bossHud.show{display:block}.bossTrack{height:8px;margin-top:6px;border-radius:8px;background:#ffffff35;overflow:hidden}.bossFill{height:100%;width:100%;background:linear-gradient(90deg,#e85d54,#ffb05d);transition:width .15s}.treasureStat strong{color:#ffe19a}#airTrack{width:74px;height:5px;display:inline-block;background:#ffffff35;border-radius:8px;overflow:hidden;vertical-align:middle;margin-left:5px}#airFill{height:100%;width:100%;background:#7ce4ed;display:block;transition:width .15s}#underwaterTint{position:fixed;inset:0;z-index:1;pointer-events:none;display:none;background:linear-gradient(180deg,#087b9b30,#002f6855);mix-blend-mode:multiply}#underwaterTint.show{display:block}.mission{position:fixed;z-index:2;top:70px;right:20px;text-align:right;pointer-events:none}.mission .stat{margin-bottom:6px}.hearts{color:#ff8a78;letter-spacing:3px;font-size:18px}.overlay{display:none;position:fixed;inset:0;z-index:6;place-items:center;background:#071c27b8;backdrop-filter:blur(8px)}.overlay.show{display:grid}.overlay .card{max-width:min(90vw,440px)}.overlay h1{font-size:38px}.overlay p{line-height:1.55}.overlay .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.danger{color:#ff9b8e!important}.hint{position:fixed;z-index:2;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;color:#ffefd6;white-space:nowrap;pointer-events:none}#win{display:none;position:fixed;inset:0;z-index:5;place-items:center;background:#071c27a8;backdrop-filter:blur(7px)}#win.show{display:grid}.card{padding:34px 42px;border:1px solid #ffe3ba66;border-radius:24px;background:#183e47;text-align:center;box-shadow:0 20px 70px #0006}.card h1{font:48px Georgia,serif;margin:5px 0 14px}.card p{color:#e8d8bd}button{border:0;border-radius:30px;padding:12px 22px;background:#e9bd76;color:#263b39;font-weight:700;cursor:pointer;touch-action:none}.pad{display:none;position:fixed;z-index:3;bottom:22px;left:18px;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:5px}.pad button{padding:0;border-radius:15px;background:#f4e5cddd;font-size:21px;box-shadow:0 4px 14px #001a2450}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.sound{position:fixed;z-index:3;right:18px;bottom:22px;padding:10px 13px;background:#183e47d9;color:#fff;border:1px solid #ffffff55}@media(max-width:700px){#miniMap{top:192px;right:10px;width:104px;height:104px}#staminaHud{top:144px;right:10px;width:122px;padding:6px 8px;font-size:9px}.dashstat{display:none}.airStat{position:fixed;top:105px;left:10px}.zoneStat{display:none}.treasureStat{display:none}.bossHud{top:120px}.mission{top:58px;right:10px}.mission .stat{font-size:10px;padding:6px 8px}.stats{top:58px;left:10px}.pad{display:grid}.hint{bottom:142px;font-size:10px}.hud{top:10px;left:10px;right:10px}.brand{font-size:15px;padding:8px 11px}.score{padding:7px 10px}.sound{right:12px;bottom:22px}}@media(hover:none){.hint{display:none}}
+/* SOLSTICE visual polish */
+:root{color-scheme:dark;--glass:rgba(9,31,42,.72);--line:rgba(255,239,211,.22);--gold:#ffd58a;--aqua:#91e9e5}
+body{background:radial-gradient(ellipse at 50% 110%,#1c6670 0%,#163b49 55%,#101f35 100%);letter-spacing:.015em}
+#stage:after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,25,42,.12),transparent 24%,transparent 72%,rgba(6,24,34,.22));z-index:1}
+.hud{top:18px;left:20px;right:20px}
+.brand,.score,.hint,.stat,.bossHud,#weatherHud,#staminaHud,#miniMap,.sound{backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,12,22,.22),inset 0 1px rgba(255,255,255,.08)}
+.brand{background:linear-gradient(135deg,rgba(17,59,69,.88),rgba(24,43,61,.76));font-size:21px;color:#fff0d3;text-shadow:0 2px 14px #f3bd7760;letter-spacing:.19em}
+.score{background:linear-gradient(135deg,rgba(17,59,69,.9),rgba(24,43,61,.78));font-weight:700}
+.score b{color:var(--gold);text-shadow:0 0 18px #ffc76c55}
+.stats{gap:7px;max-width:min(75vw,850px);flex-wrap:wrap}
+.stat{background:linear-gradient(145deg,rgba(13,47,59,.82),rgba(17,37,53,.72));border-radius:13px;padding:8px 12px;color:#e8e6dc;font-size:10px;letter-spacing:.13em;box-shadow:0 5px 18px #00141f30,inset 0 1px #ffffff12}
+.stat strong{color:var(--gold);font-weight:750}
+.hearts{color:#ff9b9b!important;text-shadow:0 0 12px #ff7c7c70}
+.mission .stat{border-radius:13px;text-align:right}
+#weatherHud{border-radius:13px!important;background:linear-gradient(135deg,rgba(14,55,66,.88),rgba(26,43,59,.78))!important;color:#d6f2e9;font-size:10px;letter-spacing:.14em;box-shadow:0 8px 24px #00131f45}
+#staminaHud{border-radius:13px!important;background:linear-gradient(135deg,rgba(14,55,66,.88),rgba(26,43,59,.78))!important;color:#d6f2e9}
+#staminaFill{box-shadow:0 0 10px #78e5c8a0;border-radius:8px}
+#miniMap{border-radius:18px!important;border-color:#f6dfb55c!important;box-shadow:0 12px 32px #00131f65,0 0 0 4px #ffffff08!important}
+.bossHud{border-radius:16px;background:linear-gradient(135deg,rgba(66,25,34,.94),rgba(32,28,47,.9));box-shadow:0 12px 36px #160c1b70}
+.bossTrack{background:#ffffff20;border:1px solid #ffffff25}
+.bossFill{background:linear-gradient(90deg,#e74c59,#ffb35e);box-shadow:0 0 14px #ff655c75}
+.hint{background:rgba(9,31,42,.72);border-radius:30px;padding:10px 17px;font-size:10px;letter-spacing:.12em;color:#fff0d4}
+button{font-family:inherit;letter-spacing:.07em;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+button:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 22px #0004}
+button:active{transform:translateY(1px) scale(.97)}
+.sound{border-radius:14px;background:linear-gradient(145deg,rgba(24,67,78,.94),rgba(14,39,55,.94));color:#f8ead3;padding:11px 15px;font-size:10px;letter-spacing:.1em;box-shadow:0 8px 22px #00131f55,inset 0 1px #ffffff20}
+.pad button{border:1px solid #ffffff80;background:linear-gradient(145deg,rgba(255,247,225,.94),rgba(224,193,146,.88));color:#294b4a;box-shadow:0 7px 20px #00131f55,inset 0 1px #fff}
+.card{border:1px solid #ffe3ba88;border-radius:28px;background:radial-gradient(circle at 50% 0%,#38636a 0%,#1c4652 48%,#142f40 100%);box-shadow:0 28px 90px #0009,inset 0 1px #ffffff24}
+.card h1{color:#ffe0a6;text-shadow:0 3px 24px #ffc16b40}
+.card p{color:#e9e3d4}
+.card button,.overlay button{background:linear-gradient(135deg,#ffe0a0,#d9a75f);box-shadow:0 7px 22px #0004}
+.overlay{background:rgba(4,17,29,.76)}
+#win{background:rgba(4,17,29,.72)}
+@media(max-width:700px){
+ .hud{top:9px;left:9px;right:9px}.brand{font-size:14px;letter-spacing:.13em}
+ .stats{max-width:calc(100vw - 18px);gap:5px}.stat{padding:6px 8px;font-size:9px}
+ .mission .stat{font-size:9px}.hint{padding:8px 12px;letter-spacing:.05em}
+ .sound{padding:9px 11px;font-size:9px;border-radius:12px}
+ .card{padding:27px 22px;width:min(92vw,420px)}.card h1{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
 <body><div id="stage"></div><div id="underwaterTint"></div><div class="hud"><div class="brand">✳ SOLSTICE</div><div class="score">GOLD COINS <b id="score">0 / 10</b></div></div>
