@@ -25,6 +25,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Check JavaScript syntax
         run: node --check game.js
+      - name: Check for undefined JavaScript variables
+        run: npx --yes eslint@9 game.js --no-config-lookup --rule 'no-undef:error' --global window --global document --global innerWidth --global innerHeight --global devicePixelRatio --global requestAnimationFrame --global addEventListener --global localStorage --global navigator --global performance --global AudioContext --global webkitAudioContext
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
