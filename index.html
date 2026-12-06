@@ -109,4 +109,23 @@ body.photoMode #photoBanner{display:block}
   window.addEventListener('unhandledrejection',function(e){var r=e.reason;show(r&&(r.stack||r.message)||r||'Unhandled promise rejection');});
 })();
 </script>
+<script>
+/* SOLSTICE_MODULE_WATCHDOG */
+(function(){
+  var started=false;
+  window.__SOLSTICE_MARK_STARTED=function(){started=true;var n=document.getElementById('runtimeError');if(n)n.remove();};
+  window.addEventListener('error',function(e){
+    if(e.target && (e.target.tagName==='SCRIPT' || e.target.tagName==='LINK')){
+      var src=e.target.src||e.target.href||'unknown resource';
+      show('Could not load: '+src);
+    }
+  },true);
+  function show(message){
+    var box=document.getElementById('runtimeError');
+    if(!box){box=document.createElement('div');box.id='runtimeError';box.style.cssText='position:fixed;z-index:99999;left:12px;right:12px;bottom:12px;max-height:42vh;overflow:auto;padding:14px 16px;border:2px solid #ff8278;border-radius:12px;background:#241b25;color:#fff;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;box-shadow:0 8px 30px #0009';document.body.appendChild(box);}
+    box.textContent='SOLSTICE STARTUP ERROR\\n'+String(message);
+  }
+  setTimeout(function(){if(!started)show('The game module did not finish starting. Check that game.js and the Three.js CDN are reachable. If this message remains, send me a screenshot.');},12000);
+})();
+</script>
 <script type="module" src="./game.js"></script></body></html>
