@@ -43,6 +43,30 @@ button:active{transform:translateY(1px) scale(.97)}
  .card{padding:27px 22px;width:min(92vw,420px)}.card h1{font-size:34px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* SOLSTICE — final visual refinement */
+:root{--ivory:#fff1d8;--gold:#ffd17b;--aqua:#8de8d4;--deep:#092a38}
+html,body{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+#stage{isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 68%,transparent 38%,rgba(4,20,29,.16) 100%),linear-gradient(180deg,rgba(8,30,43,.10),transparent 25%,transparent 72%,rgba(7,27,37,.2));}
+.brand{position:relative;overflow:hidden;border-color:#ffe5b66b;background:linear-gradient(115deg,rgba(12,43,54,.9),rgba(28,62,67,.78));text-shadow:0 2px 16px #f7c77b55;box-shadow:0 10px 30px #00172255,inset 0 1px #ffffff25}
+.brand:after{content:"";position:absolute;top:-60%;left:-35%;width:24%;height:220%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,#ffffff22,transparent);animation:brandGleam 9s ease-in-out infinite}
+@keyframes brandGleam{0%,65%{left:-35%}100%{left:130%}}
+.score,.stat,.hint,#weatherHud,#staminaHud{backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);border-color:#fff2d34a}
+.score{box-shadow:0 10px 28px #0017224d,inset 0 1px #ffffff20}
+.score b{display:inline-block;text-shadow:0 0 16px #ffc65b88}
+.stat{box-shadow:0 8px 24px #00172238,inset 0 1px #ffffff18}
+button,.sound{border:1px solid #ffe4b65c!important;outline-offset:3px}
+button:focus-visible{outline:2px solid var(--aqua)}
+.pad button{border-color:#fff4dc!important}
+#miniMap{background:rgba(7,35,45,.72)!important;backdrop-filter:blur(12px)}
+.bossHud{border:1px solid #ffb4a45c}
+.card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card h1{letter-spacing:.025em}
+.overlay{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#win .card{border-color:#ffe1a9a6;box-shadow:0 0 0 1px #fff2d31a,0 30px 100px #000a,0 0 55px #ffc66b20}
+@media(max-width:700px){.brand{box-shadow:0 7px 20px #00172255}.score{padding:7px 10px}.score b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.brand:after{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
 <body><div id="stage"></div><div id="underwaterTint"></div><div class="hud"><div class="brand">✳ SOLSTICE</div><div class="score">GOLD COINS <b id="score">0 / 10</b></div></div>
