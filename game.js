@@ -140,3 +140,23 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&photoMode){photoMode=false;d
 function updateFieldJournal(){const scoreText=document.querySelector('#score')?.textContent||'0 / 10',parts=scoreText.split('/'),current=parseInt(parts[0],10)||0,target=parseInt(parts[1],10)||10;const pearls=parseInt(document.querySelector('#pearls')?.textContent,10)||0;const chests=parseInt(document.querySelector('#chestCount')?.textContent,10)||0;const zone=document.querySelector('#zone')?.textContent||'PALM COVE';const mission=document.querySelector('#mission')?.textContent||'Explore the island';const underwater=document.querySelector('#underwaterTint')?.classList.contains('show');document.querySelector('#questTitle').textContent=storyStep===0?'THE SKYFALL CHRONICLES':storyStep===1?'THE SEALED DUNGEON':storyStep===2?'THE LOST RELIC':storyStep===3?'ISLAND SAVIOR':underwater?'Secrets Beneath the Tide':mission.toLowerCase().includes('boss')?'Face the Island Guardian':chests<3?'Treasure Seeker':'Island Explorer';document.querySelector('#questLabel').textContent=underwater?'Pearls discovered':chests<3?'Treasure chests opened':'Golden coins collected';const value=underwater?pearls:chests<3?chests:current,goal=underwater?7:chests<3?3:target;document.querySelector('#questValue').textContent=value+' / '+goal;document.querySelector('#questFill').style.width=Math.min(100,value/Math.max(1,goal)*100)+'%';document.querySelector('#questZone').textContent=zone}
 animate();
 window.__SOLSTICE_MARK_STARTED?.();
+
+
+/* CLEAN INTERFACE: compact HUD + one organised drawer */
+(()=>{
+ const menu=document.createElement('button');menu.id='uiMenuToggle';menu.type='button';menu.setAttribute('aria-label','Open game menu');menu.textContent='☰';document.body.appendChild(menu);
+ const drawer=document.createElement('aside');drawer.id='uiDrawer';drawer.setAttribute('aria-label','Game menu');
+ drawer.innerHTML='<div class="drawerHead"><div><div class="drawerTitle">Island menu</div><div class="drawerSub">JOURNAL · SETTINGS · ACTIONS</div></div><button class="drawerClose" id="drawerClose" aria-label="Close menu">✕</button></div><div class="drawerSection"><div class="sectionLabel">YOUR JOURNEY</div></div><div class="drawerSection"><div class="sectionLabel">QUICK ACTIONS</div><div class="drawerActions" id="drawerActions"></div></div><div class="drawerSection"><div class="sectionLabel">WORLD & PROGRESS</div><div id="drawerWorld"></div></div><div class="drawerSection"><div class="sectionLabel">GAME SETTINGS</div><div id="drawerSettings"></div></div><div class="drawerNote">Keyboard: WASD to move · Shift to sprint · Space to dash · F to attack · E to interact · Q to dive. Press Escape to close this menu.</div>';
+ document.body.appendChild(drawer);
+ const $=s=>document.querySelector(s), actions=$('#drawerActions'),world=$('#drawerWorld'),settings=$('#drawerSettings');
+ const move=(el,parent)=>{if(el&&parent)parent.appendChild(el)};
+ ['#save','#load','#weapon','#attack','#dive','#boat','#dash','#sprint','#raceButton'].forEach(s=>move($(s),actions));
+ move($('#questPanel'),world);move($('.mission'),world);move($('#weatherHud'),world);move($('#staminaHud'),world);move($('#miniMap'),world);
+ move($('.upgradeBar'),settings);
+ const heroPicker=$('#heroPicker');if(heroPicker){heroPicker.id='heroPicker';move(heroPicker,settings)}
+ const heroButton=$('#heroMode');if(heroButton){settings.appendChild(heroButton);heroButton.addEventListener('click',()=>{if(heroPicker)heroPicker.classList.toggle('open')})}
+ const close=()=>document.body.classList.remove('uiDrawerOpen');
+ menu.addEventListener('click',()=>document.body.classList.toggle('uiDrawerOpen'));
+ $('#drawerClose').addEventListener('click',close);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.body.classList.contains('photoMode'))close()});
+})();
