@@ -91,6 +91,58 @@ body.photoMode .hud,body.photoMode .stats,body.photoMode .mission,body.photoMode
 body.photoMode #photoBanner{display:block}
 @media(max-width:700px){.upgradeBar{top:54px;gap:5px}.upgradeBar button{padding:7px 9px;font-size:8px}#questPanel{left:10px;bottom:17px;width:174px;padding:10px 11px}#questPanel .qtitle{font-size:14px}.stats{top:92px!important}.mission{top:90px!important}}
 @media(max-width:420px){#questPanel{width:150px}.upgradeBar button{padding:6px 7px;font-size:7px}}
+
+/* SOLSTICE MINIMAL HUD — clean cinematic gameplay */
+.hud{top:16px!important;left:18px!important;right:18px!important;align-items:flex-start!important}
+.brand{font-size:16px!important;letter-spacing:.16em!important;padding:10px 15px!important;border-radius:14px!important}
+.score{padding:9px 14px!important;border-radius:14px!important;font-size:9px!important;letter-spacing:.14em!important}
+.score b{font-size:20px!important}
+.stats{top:66px!important;left:20px!important;gap:6px!important}
+.stats .stat:not(:nth-child(3)):not(#airStat){display:none!important}
+.stats .stat:nth-child(3),.stats #airStat{padding:6px 10px!important;border-radius:11px!important;font-size:9px!important;background:rgba(8,29,39,.56)!important;backdrop-filter:blur(12px)}
+.mission,.hint,#weatherHud,#staminaHud,#miniMap,#questPanel,.upgradeBar{display:none!important}
+.sound{right:18px!important;bottom:18px!important;top:auto!important;border-radius:13px!important}
+#uiMenuToggle{position:fixed;z-index:21;right:18px;top:16px;width:43px;height:43px;padding:0;border-radius:14px;background:rgba(10,34,46,.78);border:1px solid rgba(255,230,190,.3)!important;color:#fff0d5;font-size:19px;backdrop-filter:blur(16px);box-shadow:0 8px 26px #00131f55}
+#uiDrawer{position:fixed;z-index:20;top:68px;right:18px;bottom:18px;width:min(360px,calc(100vw - 28px));padding:18px;overflow:auto;border:1px solid rgba(255,225,180,.25);border-radius:22px;background:linear-gradient(155deg,rgba(12,43,56,.96),rgba(9,26,41,.97));backdrop-filter:blur(24px) saturate(140%);box-shadow:0 25px 80px #0009;opacity:0;visibility:hidden;transform:translateX(18px) scale(.98);transition:opacity .22s ease,transform .22s ease,visibility .22s}
+body.uiDrawerOpen #uiDrawer{opacity:1;visibility:visible;transform:translateX(0) scale(1)}
+#uiDrawer .drawerHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#uiDrawer .drawerTitle{font:22px Georgia,serif;color:#ffe2b0;letter-spacing:.04em}
+#uiDrawer .drawerSub{font-size:9px;letter-spacing:.17em;color:#91dacf;margin-top:4px}
+#uiDrawer .drawerClose{width:34px;height:34px;padding:0;border-radius:11px;background:#ffffff12;color:#fff;border:1px solid #ffffff24!important}
+#uiDrawer .drawerSection{padding:12px 0;border-top:1px solid #ffffff18}
+#uiDrawer .sectionLabel{margin:0 0 9px;color:#91dacf;font-size:9px;letter-spacing:.18em}
+#uiDrawer .drawerActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#uiDrawer button:not(.drawerClose){min-height:38px;padding:9px 11px;border-radius:12px!important;background:linear-gradient(145deg,#214b55,#163847)!important;color:#fff0d8!important;border:1px solid #ffe2b04a!important;font-size:9px;letter-spacing:.07em;box-shadow:0 5px 14px #00131f44!important}
+#uiDrawer button:active{transform:scale(.97)}
+#uiDrawer #questPanel{display:block!important;position:static!important;width:100%!important;margin:0!important;pointer-events:auto!important;box-shadow:none!important;background:#ffffff08!important}
+#uiDrawer .mission{display:flex!important;position:static!important;text-align:left!important;flex-wrap:wrap;gap:7px}
+#uiDrawer .mission .stat{margin:0!important;text-align:left!important}
+#uiDrawer #weatherHud,#uiDrawer #staminaHud{display:block!important;position:static!important;width:100%!important;margin:7px 0!important}
+#uiDrawer #miniMap{display:block!important;position:static!important;width:100%!important;height:auto!important;max-width:220px;aspect-ratio:1;margin:8px auto!important}
+#uiDrawer .upgradeBar{display:grid!important;position:static!important;transform:none!important;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+#uiDrawer .upgradeBar button{width:100%}
+#uiDrawer #heroPicker{position:static!important;display:none;flex-wrap:wrap;margin-top:8px}
+#uiDrawer #heroPicker.open{display:flex!important}
+#uiDrawer #raceButton{position:static!important;width:100%;margin-top:8px}
+#uiDrawer .drawerNote{font-size:10px;line-height:1.6;color:#b7c9c4;margin-top:10px}
+#uiDrawer .drawerActions #attack{background:linear-gradient(145deg,#75413f,#4c2d39)!important}
+#uiDrawer .drawerActions #dive{background:linear-gradient(145deg,#236b79,#174554)!important}
+#uiDrawer .drawerActions #dash{background:linear-gradient(145deg,#326c70,#1e4b58)!important}
+body.photoMode #uiMenuToggle{opacity:0;pointer-events:none}
+@media(max-width:700px){
+ .hud{top:9px!important;left:9px!important;right:64px!important}
+ .brand{font-size:13px!important;padding:9px 11px!important}
+ .score{padding:7px 9px!important;font-size:8px!important}
+ .score b{font-size:17px!important}
+ .stats{top:55px!important;left:10px!important}
+ #uiMenuToggle{top:9px;right:9px;width:40px;height:40px}
+ #uiDrawer{top:58px;right:9px;bottom:9px;width:min(340px,calc(100vw - 18px));padding:15px}
+ .pad{bottom:14px!important;left:10px!important;opacity:.78}
+ .pad button{width:47px;height:47px}
+ .sound{right:10px!important;bottom:14px!important}
+ .bossHud{top:105px!important}
+}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
 <body><div id="stage"></div><div id="bossNotice" class="bossNotice"></div><div class="upgradeBar"><button id="photoMode">✦ PHOTO MODE</button><button id="qualityMode">◈ QUALITY: HIGH</button><button id="cameraMode">◎ CINEMATIC</button><button id="heroMode">✧ HERO: EXPLORER</button></div><div id="photoBanner">PHOTO MODE · PRESS ESC TO RETURN</div><section id="questPanel"><div class="qeyebrow">FIELD JOURNAL · ACTIVE QUEST</div><div class="qtitle" id="questTitle">The Island Awaits</div><div class="qline"><span id="questLabel">Gather golden coins</span><b id="questValue">0 / 10</b></div><div id="questProgress"><i id="questFill"></i></div><div class="qline"><span>ZONE</span><b id="questZone">PALM COVE</b></div></section><div id="underwaterTint"></div><div class="hud"><div class="brand">✳ SOLSTICE</div><div class="score">GOLD COINS <b id="score">0 / 10</b></div></div>
