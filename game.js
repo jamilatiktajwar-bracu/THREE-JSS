@@ -150,10 +150,11 @@ window.__SOLSTICE_MARK_STARTED?.();
  document.body.appendChild(drawer);
  const $=s=>document.querySelector(s), actions=$('#drawerActions'),world=$('#drawerWorld'),settings=$('#drawerSettings');
  const move=(el,parent)=>{if(el&&parent)parent.appendChild(el)};
- ['#save','#load','#weapon','#attack','#dive','#boat','#dash','#sprint','#raceButton'].forEach(s=>move($(s),actions));
+ ['#save','#load','#weapon','#attack','#dive','#boat','#dash','#sprint'].forEach(s=>{const el=$(s);if(el){move(el,actions);el.style.cssText=''}});
+ const raceButton=document.querySelector('button');const raceEl=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('AERIAL RACE'));if(raceEl){raceEl.id='raceButton';move(raceEl,actions);raceEl.style.cssText=''}
  move($('#questPanel'),world);move($('.mission'),world);move($('#weatherHud'),world);move($('#staminaHud'),world);move($('#miniMap'),world);
  move($('.upgradeBar'),settings);
- const heroPicker=$('#heroPicker');if(heroPicker){heroPicker.id='heroPicker';move(heroPicker,settings)}
+ const heroPicker=document.querySelector('.heroChoice')?.parentElement||$('#heroPicker');if(heroPicker){heroPicker.id='heroPicker';move(heroPicker,settings)}
  const heroButton=$('#heroMode');if(heroButton){settings.appendChild(heroButton);heroButton.addEventListener('click',()=>{if(heroPicker)heroPicker.classList.toggle('open')})}
  const close=()=>document.body.classList.remove('uiDrawerOpen');
  menu.addEventListener('click',()=>document.body.classList.toggle('uiDrawerOpen'));
