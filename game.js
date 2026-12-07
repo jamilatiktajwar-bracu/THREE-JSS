@@ -154,8 +154,8 @@ window.__SOLSTICE_MARK_STARTED?.();
  const raceButton=document.querySelector('button');const raceEl=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('AERIAL RACE'));if(raceEl){raceEl.id='raceButton';move(raceEl,actions);raceEl.style.cssText=''}
  move($('#questPanel'),world);move($('.mission'),world);move($('#weatherHud'),world);move($('#staminaHud'),world);move($('#miniMap'),world);
  move($('.upgradeBar'),settings);
- const heroPicker=document.querySelector('.heroChoice')?.parentElement||$('#heroPicker');if(heroPicker){heroPicker.id='heroPicker';move(heroPicker,settings)}
- const heroButton=$('#heroMode');if(heroButton){settings.appendChild(heroButton);heroButton.addEventListener('click',()=>{if(heroPicker)heroPicker.classList.toggle('open')})}
+ const heroPicker=document.querySelector('.heroChoice')?.parentElement||$('#heroPicker');if(heroPicker){heroPicker.id='heroPicker';move(heroPicker,settings);heroPicker.style.cssText='display:none;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff08'}
+ const heroButton=$('#heroMode');if(heroButton){settings.appendChild(heroButton);heroButton.style.cssText='width:100%;margin-top:8px'}
  const close=()=>document.body.classList.remove('uiDrawerOpen');
  menu.addEventListener('click',()=>document.body.classList.toggle('uiDrawerOpen'));
  $('#drawerClose').addEventListener('click',close);
