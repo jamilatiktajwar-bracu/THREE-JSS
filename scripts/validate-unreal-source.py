@@ -51,6 +51,11 @@ character_h = (ROOT / "Source/IslandAdventure/IslandCharacter.h").read_text(enco
 assert "StartSprint" not in character_cpp + character_h
 assert "StopSprint" not in character_cpp + character_h
 
+# These requested action controls must not be exposed by the Unreal character/input layer.
+for hidden_control in ("Attack", "Dive", "Boat", "Dash", "Sprint"):
+    assert f'ActionName="{hidden_control}"' not in input_ini, f"{hidden_control} action should remain hidden"
+    assert hidden_control not in character_cpp + character_h, f"{hidden_control} handler/reference should remain absent"
+
 world_cpp = (ROOT / "Source/IslandAdventure/IslandWorldActor.cpp").read_text(encoding="utf-8")
 assert "-35.0f" in world_cpp, "Ocean surface should meet the generated shoreline"
 profile_lines = (ROOT / "Config/DefaultDeviceProfiles.ini").read_text(encoding="utf-8").splitlines()
