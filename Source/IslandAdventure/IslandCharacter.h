@@ -22,8 +22,6 @@ protected:
     void MoveRight(float Value);
     void Turn(float Value);
     void LookUp(float Value);
-    void StartSprint();
-    void StopSprint();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
@@ -39,6 +37,4 @@ protected:
 
     UPROPERTY(EditDefaultsOnly, Category="Movement")
     float WalkSpeed = 420.0f;
-    UPROPERTY(EditDefaultsOnly, Category="Movement")
-    float SprintSpeed = 680.0f;
 };
