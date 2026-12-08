@@ -8,7 +8,7 @@
 - Performance goal: start at 30 FPS and tune on the physical device. This is a target, not a measured result.
 
 ## Changes in this branch
-- Android package name: `com.IslandAdventure.Mobile`
+- Android package name: `com.islandadventure.mobile`
 - Minimum Android API: 26
 - Target Android API: 35
 - ARM64 enabled; ARMv7 disabled
@@ -37,7 +37,10 @@ On a Windows machine with an authorized UE 5.6 installation:
 ## GitHub Actions
 Workflow: `.github/workflows/unreal-56-android-apk.yml`
 
-It is manually triggered from Actions on branch `unreal-cpp-migration`. It requires a self-hosted Windows x64 runner labeled `ue56`, a working UE 5.6 install, and a verified Android toolchain. On success, the APK/package output is uploaded as a 14-day Actions artifact.
+It is manually triggered from Actions on branch `unreal-cpp-migration`. It requires a self-hosted Windows x64 runner labeled `ue56-android`, a working UE 5.6 install, and a verified Android toolchain. On success, the APK/package output is uploaded as a 14-day Actions artifact.
 
 ## Free-only constraint
 Do not provision paid cloud machines or paid build services. Use local resources or genuinely free compute only. If no free UE 5.6 + Android-capable Windows environment is available, stop at source/config validation rather than claiming an APK exists.
+
+## Runner safety note
+The existing self-hosted runner labeled `ue56` is not assumed to have Unreal Engine or Android tools installed. The APK workflow intentionally requires the separate `ue56-android` label so it cannot accidentally start on an unprepared runner. Add that label only after UE 5.6 and its verified Android SDK/NDK/JDK are installed.
