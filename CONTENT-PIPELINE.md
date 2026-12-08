@@ -1,23 +1,28 @@
-# Unreal-style content pipeline
+# Unreal content and quality pipeline
 
-## Current C++ world foundation
-- `AIslandWorldActor` generates a large island terrain mesh, collision, UVs and vertex tint at runtime.
-- A separate ocean surface, directional sun, sky atmosphere, real-time skylight, exponential height fog and unbound post-process volume are created by the actor.
-- The GameMode spawns the world actor and a PlayerStart automatically.
-- The character uses Unreal's CharacterMovementComponent and capsule collision.
+## Current code hooks
+- `AIslandWorldActor`: procedural island mesh, vertex masks, terrain/ocean material references and atmospheric lighting components.
+- `AIslandCharacter`: third-person movement, capsule collision, camera collision/lag, imported Skeletal Mesh and Animation Blueprint references.
+- `AIslandPropActor`: reusable static-mesh prop with material overrides, collision mode and shadow toggle.
+- Android device profiles: baseline, low and high scalability starting points.
 
-## Asset replacement pipeline
-The next production pass should replace prototype geometry/materials with imported assets:
-1. Hero: rigged, animation-ready humanoid with retargeted locomotion.
-2. Environment: photogrammetry/PBR cliffs, sand, grass, palms, rocks and village architecture.
-3. Water: dedicated translucent material with depth fade, normals, foam and reflection strategy supported by target renderer.
-4. World: streamed island sublevels or World Partition for expanded exploration.
-5. Gameplay: interaction traces, object collision profiles, save data, quests and enemy AI.
+## Required authored/imported content
+These are asset tasks, not completed assets:
+- Hero: licensed high-quality rigged human Skeletal Mesh, skeleton, locomotion/jump animations and Animation Blueprint.
+- Environment: palms, tropical broadleaf trees, rocks, cliffs, sand, grass, houses, docks, lighthouse and interior meshes.
+- Materials: tiled PBR base-color, normal, roughness and optional ambient-occlusion maps; dedicated layered terrain material driven by the terrain vertex masks.
+- Ocean: mobile-compatible translucent or opaque stylized water material with normal panning, depth tint and shoreline treatment. Assign it to Ocean Material.
+- UI: UMG title/menu, pause/settings, mobile joystick and camera-look area, interaction prompts and accessibility-safe sizing.
+- Audio: licensed ambience, footsteps, surf, wildlife and interaction sounds.
 
-Use source assets with clear redistribution licences. Keep original source files and texture maps in a documented asset directory; do not silently replace licences.
+## Performance rules
+- Use LODs and sensible texture sizes for all mobile meshes.
+- Use baked/static lighting where possible on low-end Android; test dynamic shadows on real target devices.
+- Use foliage instancing/HISM for repeated vegetation; density must be scalable.
+- Keep collision meshes simple and disable collision on decorative objects.
+- Stream large islands/regions instead of loading every interior and prop at once.
+- Treat Nanite and high-end desktop rendering features as optional; verify platform support before use.
+- Profile GPU, CPU, memory, thermal throttling and frame pacing on the actual Android device.
 
-## Graphics tiers
-Android device profiles and scalability groups are included. High quality is a selectable tier, not a forced default: low-end devices need reduced resolution, shadows, foliage and streaming pool to avoid crashes and overheating.
-
-## Validation status
-Source files have been authored on GitHub. They have not yet been compiled by Unreal Build Tool or rendered in Unreal Editor. The generated terrain and ocean currently use Unreal's default surface material as a safe placeholder; final PBR material instances and water shader are still required.
+## Honest status
+The source foundation is committed but has not been compiled or rendered by Unreal Engine in this workspace. No photorealistic character, final PBR material set, production water shader, complete island asset library, UMG mobile HUD, multiplayer, or APK is included yet. Those require real licensed content, Unreal Editor/Build Tool and device testing.
