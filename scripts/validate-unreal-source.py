@@ -51,6 +51,15 @@ character_h = (ROOT / "Source/IslandAdventure/IslandCharacter.h").read_text(enco
 assert "StartSprint" not in character_cpp + character_h
 assert "StopSprint" not in character_cpp + character_h
 
+world_cpp = (ROOT / "Source/IslandAdventure/IslandWorldActor.cpp").read_text(encoding="utf-8")
+assert "-35.0f" in world_cpp, "Ocean surface should meet the generated shoreline"
+profiles = (ROOT / "Config/DefaultDeviceProfiles.ini").read_text(encoding="utf-8")
+for profile in ("[Android DeviceProfile]", "[Android_Low DeviceProfile]", "[Android_High DeviceProfile]"):
+    start = profiles.index(profile)
+    end = profiles.find("\\n[", start + len(profile))
+    block = profiles[start:] if end < 0 else profiles[start:end]
+    assert "+CVars=t.MaxFPS=30" in block, f"{profile} should use the conservative 30 FPS cap"
+
 apk_workflow_path = ROOT / ".github/workflows/unreal-56-android-apk.yml"
 assert apk_workflow_path.is_file(), "Missing manual Android packaging workflow"
 apk_workflow = apk_workflow_path.read_text(encoding="utf-8")
