@@ -140,8 +140,8 @@ void AIslandWorldActor::BuildOcean()
     if (!Ocean) return;
     const float Half = IslandRadius * 2.8f;
     TArray<FVector> Vertices = {
-        FVector(-Half, -Half, -120.0f), FVector(Half, -Half, -120.0f),
-        FVector(-Half, Half, -120.0f), FVector(Half, Half, -120.0f)
+        FVector(-Half, -Half, -35.0f), FVector(Half, -Half, -35.0f),
+        FVector(-Half, Half, -35.0f), FVector(Half, Half, -35.0f)
     };
     TArray<int32> Triangles = {0, 1, 2, 2, 1, 3};
     TArray<FVector> Normals(4, FVector(0, 0, 1));
