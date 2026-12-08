@@ -30,6 +30,25 @@ const island=new THREE.Group();scene.add(island);
 // High-detail sculpted island cliffs: smooth silhouette with layered, irregular rock strata
 const cliffGeo=new THREE.CylinderGeometry(4.1,5.2,1.9,96,12);
 {const p=cliffGeo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,x),radial=1+.018*Math.sin(a*7+.4)+.012*Math.sin(a*13+1.7)+.008*Math.cos(a*19);const vertical=(y+0.95)/1.9;p.setX(i,x*radial);p.setZ(i,z*radial);p.setY(i,y+.035*Math.sin(a*5)*vertical)}cliffGeo.computeVertexNormals()}
+// Photogrammetry-based CC0 PBR surface maps (1K/2K): retain procedural fallback if a CDN is unavailable.
+const pbrTextureLoader=new THREE.TextureLoader();
+function loadPbrMap(url,{color=false,repeat=3}={}){
+ const tex=pbrTextureLoader.load(url,undefined,undefined,()=>window.console.info('Optional PBR map unavailable:',url));
+ tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(repeat,repeat);
+ tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ if(color)tex.colorSpace=THREE.SRGBColorSpace;
+ return tex;
+}
+const pbrResolution=isMobileDevice?'1k':'2k';
+const coastSandDiffuse=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+pbrResolution+'/coast_sand_01/coast_sand_01_diff_'+pbrResolution+'.jpg',{color:true,repeat:2.4});
+const coastSandNormal=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+pbrResolution+'/coast_sand_01/coast_sand_01_nor_gl_'+pbrResolution+'.jpg',{repeat:2.4});
+const coastSandRough=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+pbrResolution+'/coast_sand_01/coast_sand_01_rough_'+pbrResolution+'.jpg',{repeat:2.4});
+const cliffRockDiffuse=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+pbrResolution+'/aerial_rocks_02/aerial_rocks_02_diff_'+pbrResolution+'.jpg',{color:true,repeat:2.1});
+const cliffRockNormal=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+pbrResolution+'/aerial_rocks_02/aerial_rocks_02_nor_gl_'+pbrResolution+'.jpg',{repeat:2.1});
+const cliffRockRough=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+pbrResolution+'/aerial_rocks_02/aerial_rocks_02_rough_'+pbrResolution+'.jpg',{repeat:2.1});
+const grassGroundDiffuse=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+pbrResolution+'/grass_ground/grass_ground_diff_'+pbrResolution+'.jpg',{color:true,repeat:3.2});
+const grassGroundNormal=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+pbrResolution+'/grass_ground/grass_ground_nor_gl_'+pbrResolution+'.jpg',{repeat:3.2});
+const grassGroundRough=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/'+pbrResolution+'/grass_ground/grass_ground_rough_'+pbrResolution+'.jpg',{repeat:3.2});
 const cliffMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.94,vertexColors:true,bumpMap:cliffDetailTex,bumpScale:.16,roughnessMap:cliffDetailTex});
 cliffMat.map=cliffRockDiffuse;cliffMat.normalMap=cliffRockNormal;cliffMat.normalScale.set(.72,.72);cliffMat.roughnessMap=cliffRockRough;cliffMat.bumpMap=cliffRockNormal;cliffMat.bumpScale=.09;cliffMat.needsUpdate=true;
 {const colors=[],p=cliffGeo.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),shade=THREE.MathUtils.clamp(.72+(y+1.3)*.16,0,1);colors.push(.38*shade,.34*shade,.29*shade)}cliffGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3))}
@@ -46,21 +65,6 @@ for(let j=0;j<terrainSegments;j++)terrainIndices.push(0,1+(j+1)%terrainSegments,
 for(let ring=2;ring<=terrainRings;ring++){const innerStart=1+(ring-2)*terrainSegments,outerStart=1+(ring-1)*terrainSegments;for(let j=0;j<terrainSegments;j++){const n=(j+1)%terrainSegments,a=innerStart+j,d=innerStart+n,b=outerStart+j,c=outerStart+n;terrainIndices.push(a,c,b,a,d,c)}}
 const terrainGeo=new THREE.BufferGeometry();terrainGeo.setAttribute('position',new THREE.Float32BufferAttribute(terrainPositions,3));terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(terrainColors,3));terrainGeo.setIndex(terrainIndices);terrainGeo.computeVertexNormals();const terrainBump=noiseTexture('#808080',['#4d4d4d','#a0a0a0','#dedede'],256);terrainBump.repeat.set(3.8,3.8);const terrainSurface=new THREE.Mesh(terrainGeo,new THREE.MeshStandardMaterial({map:grassTex,bumpMap:terrainBump,bumpScale:.035,vertexColors:true,roughness:.97}));terrainSurface.receiveShadow=true;terrainSurface.castShadow=false;island.add(terrainSurface);
 
-// Photogrammetry-based CC0 PBR surface maps (1K/2K): retain procedural fallback if a CDN is unavailable.
-const pbrTextureLoader=new THREE.TextureLoader();
-function loadPbrMap(url,{color=false,repeat=3}={}){
- const tex=pbrTextureLoader.load(url,undefined,undefined,()=>window.console.info('Optional PBR map unavailable:',url));
- tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(repeat,repeat);
- tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- if(color)tex.colorSpace=THREE.SRGBColorSpace;
- return tex;
-}
-const coastSandDiffuse=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_01/coast_sand_01_diff_2k.jpg',{color:true,repeat:2.4});
-const coastSandNormal=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_01/coast_sand_01_nor_gl_2k.jpg',{repeat:2.4});
-const coastSandRough=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_01/coast_sand_01_rough_2k.jpg',{repeat:2.4});
-const cliffRockDiffuse=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_rocks_02/aerial_rocks_02_diff_2k.jpg',{color:true,repeat:2.1});
-const cliffRockNormal=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_rocks_02/aerial_rocks_02_nor_gl_2k.jpg',{repeat:2.1});
-const cliffRockRough=loadPbrMap('https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_rocks_02/aerial_rocks_02_rough_2k.jpg',{repeat:2.1});
 const beach=new THREE.Mesh(new THREE.CylinderGeometry(8.42,8.42,.17,128,3),new THREE.MeshStandardMaterial({map:sandTex,color:0xffffff,roughness:1}));beach.position.y=.47;beach.receiveShadow=true;island.add(beach);beach.material.bumpMap=sandTex;beach.material.bumpScale=.022;beach.material.roughnessMap=sandTex;beach.material.needsUpdate=true;
 coastSandDiffuse&& (beach.material.map=coastSandDiffuse);beach.material.normalMap=coastSandNormal;beach.material.normalScale.set(.42,.42);beach.material.roughnessMap=coastSandRough;beach.material.bumpMap=coastSandNormal;beach.material.bumpScale=.035;beach.material.needsUpdate=true;
 // Thin, irregular-looking surf line around the island's sandy edge
