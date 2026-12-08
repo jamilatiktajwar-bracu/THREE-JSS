@@ -3,8 +3,10 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Controller.h"
 #include "Components/InputComponent.h"
+#include "Animation/AnimInstance.h"
 
 AIslandCharacter::AIslandCharacter()
 {
@@ -33,6 +35,14 @@ AIslandCharacter::AIslandCharacter()
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
     FollowCamera->bUsePawnControlRotation = false;
+}
+
+void AIslandCharacter::OnConstruction(const FTransform& Transform)
+{
+    Super::OnConstruction(Transform);
+    if (HeroMeshAsset) GetMesh()->SetSkeletalMesh(HeroMeshAsset);
+    if (HeroAnimationClass) GetMesh()->SetAnimInstanceClass(HeroAnimationClass);
+    GetMesh()->SetRelativeTransform(HeroMeshRelativeTransform);
 }
 
 void AIslandCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
