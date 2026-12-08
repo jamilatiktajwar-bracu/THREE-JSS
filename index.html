@@ -174,11 +174,46 @@ body.photoMode #uiMenuToggle{opacity:0;pointer-events:none}
 @media(max-width:700px){#stage canvas{filter:saturate(1.06)}#uiDrawer .drawerSection{padding:12px 0}}
 @media(prefers-reduced-motion:reduce){#uiMenuToggle,.pad button,#uiDrawer button{transition:none!important}}
 
+
+/* MOBILE HUD + ANALOG CONTROLS REFINEMENT */
+#movePad{display:none;position:fixed;z-index:8;left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:146px;height:146px;place-items:center;touch-action:none;pointer-events:auto}
+.stickBase{position:relative;width:138px;height:138px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,rgba(119,206,207,.24),rgba(9,34,47,.82) 65%);border:1px solid rgba(228,245,234,.42);box-shadow:0 12px 36px #00121e88,inset 0 2px 12px #d9ffff20;touch-action:none}
+.stickRing{position:absolute;inset:18px;border:1px solid #d7f2df38;border-radius:50%;box-shadow:inset 0 0 20px #7ce2dc13}
+.stickKnob{position:absolute;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#f6d9a0,#bb8752);border:2px solid #fff0c8;box-shadow:0 5px 16px #0008,inset 0 2px 4px #fff8;transform:translate(0,0);will-change:transform}
+.stickLabel{position:absolute;bottom:9px;font:700 8px system-ui;letter-spacing:.2em;color:#f4e6ca99;pointer-events:none}
+@media(max-width:700px){
+ #movePad{display:grid}
+ .pad button{display:none}
+ .hint{display:none}
+ .hud{top:max(8px,env(safe-area-inset-top));left:10px;right:10px}
+ .brand{font-size:13px;letter-spacing:.12em;padding:7px 10px}
+ .score{font-size:10px;padding:6px 9px}.score b{font-size:18px}
+ .stats{top:52px;left:10px;gap:5px}.stat{font-size:9px;padding:5px 7px;border-radius:10px}
+ #questPanel{top:auto!important;bottom:12px!important;left:50%!important;transform:translateX(-50%) scale(.86);transform-origin:bottom center;max-width:48vw!important;opacity:.9}
+ .mission{top:96px;right:10px}.mission .stat{font-size:9px}
+ #miniMap{top:150px!important;right:10px!important;width:88px!important;height:88px!important}
+ #staminaHud{top:112px!important;right:10px!important;width:110px!important}
+ .sound{right:12px;bottom:max(18px,env(safe-area-inset-bottom));padding:9px 11px;font-size:10px}
+ #attack{right:14px!important;bottom:max(98px,calc(env(safe-area-inset-bottom) + 98px))!important}
+ #dash{right:14px!important;bottom:max(158px,calc(env(safe-area-inset-bottom) + 158px))!important}
+ #sprint{right:14px!important;bottom:max(218px,calc(env(safe-area-inset-bottom) + 218px))!important}
+ #dive{right:14px!important;bottom:max(278px,calc(env(safe-area-inset-bottom) + 278px))!important}
+ #boat{right:14px!important;bottom:max(338px,calc(env(safe-area-inset-bottom) + 338px))!important}
+ #save,#load,#weapon{display:none!important}
+ .upgradeBar{top:auto!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translateX(-50%);gap:4px!important;max-width:70vw;overflow-x:auto}
+ .upgradeBar button{font-size:8px!important;padding:7px 8px!important;white-space:nowrap}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #movePad{width:118px;height:118px;left:12px;bottom:10px}.stickBase{width:112px;height:112px}.stickKnob{width:48px;height:48px}
+ #attack{bottom:10px!important;right:14px!important}#dash{bottom:62px!important;right:14px!important}#sprint{bottom:114px!important;right:14px!important}#dive{bottom:166px!important;right:14px!important}#boat{bottom:218px!important;right:14px!important}
+ .stats{top:46px}.mission{top:46px}
+}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
 <body><div id="stage"></div><div id="bossNotice" class="bossNotice"></div><div class="upgradeBar"><button id="photoMode">✦ PHOTO MODE</button><button id="qualityMode">◈ QUALITY: HIGH</button><button id="cameraMode">◎ CINEMATIC</button><button id="heroMode">✧ HERO: EXPLORER</button></div><div id="photoBanner">PHOTO MODE · PRESS ESC TO RETURN</div><section id="questPanel"><div class="qeyebrow">FIELD JOURNAL · ACTIVE QUEST</div><div class="qtitle" id="questTitle">The Island Awaits</div><div class="qline"><span id="questLabel">Gather golden coins</span><b id="questValue">0 / 10</b></div><div id="questProgress"><i id="questFill"></i></div><div class="qline"><span>ZONE</span><b id="questZone">PALM COVE</b></div></section><div id="underwaterTint"></div><div class="hud"><div class="brand">✳ SOLSTICE</div><div class="score">GOLD COINS <b id="score">0 / 10</b></div></div>
 <div class="stats"><div class="stat">TIME <strong id="timer">00:00</strong></div><div class="stat">BEST <strong id="best">—</strong></div><div class="stat">HEALTH <strong class="hearts" id="health">♥ ♥ ♥</strong></div><div class="stat dashstat">DASH <strong id="dashReady">READY</strong></div><div class="stat">STREAK <strong id="streak">—</strong></div><div class="stat zoneStat">ZONE <strong id="zone">PALM COVE</strong></div><div class="stat">PEARLS <strong id="pearls">0</strong></div><div class="stat treasureStat">CHESTS <strong id="chestCount">0</strong></div><div class="stat airStat" id="airStat" style="display:none">AIR <strong id="airText">30s</strong><span id="airTrack"><i id="airFill"></i></span></div></div><div class="weatherHud" id="weatherHud" style="position:fixed;z-index:2;right:18px;top:118px;padding:8px;background:#102e3bbd;border-radius:12px">SUNSET · CLEAR</div><div id="staminaHud" style="position:fixed;z-index:2;right:18px;top:160px;width:150px;padding:8px 10px;border:1px solid #ffffff30;border-radius:12px;background:#102e3bbd;font-size:10px;letter-spacing:.1em">STAMINA <strong id="staminaText" style="float:right;color:#8de9ed">100%</strong><div style="height:5px;margin-top:6px;border-radius:8px;background:#ffffff35;overflow:hidden"><i id="staminaFill" style="display:block;width:100%;height:100%;background:linear-gradient(90deg,#54c7b5,#c4ed91);transition:width .12s"></i></div></div><canvas id="miniMap" width="160" height="160" aria-label="Island minimap" style="position:fixed;z-index:2;right:18px;top:205px;width:150px;height:150px;border:1px solid #ffffff55;border-radius:16px;background:#102e3bdc;box-shadow:0 8px 24px #001b2530;pointer-events:none"></canvas><div class="bossHud" id="bossHud">ISLAND GUARDIAN <strong id="bossHpText">6 / 6</strong><div class="bossTrack"><div class="bossFill" id="bossFill"></div></div></div><div class="mission"><div class="stat">LEVEL <strong id="level">1 / 3</strong></div><div class="stat">MISSION <strong id="mission">Collect 10 coins</strong></div></div><div class="hint">WASD / ARROWS MOVE · SHIFT SPRINT · SPACE DASH · F ATTACK · E INTERACT · Q DIVE</div>
-<div class="pad"><button class="up" data-m="forward">▲</button><button class="left" data-m="left">◀</button><button class="down" data-m="back">▼</button><button class="right" data-m="right">▶</button></div><button class="sound" id="sound">♫ SOUND ON</button><button class="sound" id="save" style="right:18px;bottom:400px">SAVE</button><button class="sound" id="load" style="right:18px;bottom:346px">LOAD</button><button class="sound" id="weapon" style="right:18px;bottom:292px">WEAPON: ORB</button><button class="sound" id="attack" style="right:18px;bottom:238px;background:#ed8a72;color:#3c2020">ATTACK F</button><button class="sound" id="dive" style="right:18px;bottom:184px;background:#4bc0d2;color:#103642">DIVE Q</button><button class="sound" id="boat" style="right:18px;bottom:238px;background:#e9bd76;color:#263b39">BOAT E</button><button class="sound" id="dash" style="right:18px;bottom:130px;background:#8de9ed;color:#123b45">DASH</button><button class="sound" id="sprint" style="right:18px;bottom:76px;background:#e9bd76;color:#263b39">SPRINT</button>
+<div class="pad" id="movePad"><div class="stickBase" id="stickBase"><div class="stickRing"></div><div class="stickKnob" id="stickKnob"></div><span class="stickLabel">MOVE</span></div></div><button class="sound" id="sound">♫ SOUND ON</button><button class="sound" id="save" style="right:18px;bottom:400px">SAVE</button><button class="sound" id="load" style="right:18px;bottom:346px">LOAD</button><button class="sound" id="weapon" style="right:18px;bottom:292px">WEAPON: ORB</button><button class="sound" id="attack" style="right:18px;bottom:238px;background:#ed8a72;color:#3c2020">ATTACK F</button><button class="sound" id="dive" style="right:18px;bottom:184px;background:#4bc0d2;color:#103642">DIVE Q</button><button class="sound" id="boat" style="right:18px;bottom:238px;background:#e9bd76;color:#263b39">BOAT E</button><button class="sound" id="dash" style="right:18px;bottom:130px;background:#8de9ed;color:#123b45">DASH</button><button class="sound" id="sprint" style="right:18px;bottom:76px;background:#e9bd76;color:#263b39">SPRINT</button>
 <div id="win"><div class="card"><div>✦ ✧ ✦</div><h1>Island Champion!</h1><p>You completed every island mission.</p><button id="again">PLAY AGAIN</button></div></div><div id="levelup" class="overlay"><div class="card"><div>✦ LEVEL CLEARED ✦</div><h1 id="levelTitle">Great work!</h1><p id="levelText">A new challenge awaits.</p><div class="actions"><button id="nextLevel">NEXT LEVEL</button></div></div></div><div id="gameover" class="overlay"><div class="card"><div>☁ MISSION FAILED</div><h1>Out of health</h1><p>The island creatures caught you. Try again!</p><div class="actions"><button id="retry">TRY AGAIN</button></div></div></div>
 <script>
 /* SOLSTICE_RUNTIME_DIAGNOSTICS */
