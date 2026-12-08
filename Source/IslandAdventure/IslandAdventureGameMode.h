@@ -9,5 +9,5 @@ class ISLANDADVENTURE_API AIslandAdventureGameMode : public AGameModeBase
     GENERATED_BODY()
 public:
     AIslandAdventureGameMode();
-    virtual void BeginPlay() override;
+    virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
 };
