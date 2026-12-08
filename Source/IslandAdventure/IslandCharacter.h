@@ -8,7 +8,7 @@ class UCameraComponent;
 class USkeletalMesh;
 class UAnimInstance;
 
-UCLASS()
+UCLASS(Config=Game)
 class ISLANDADVENTURE_API AIslandCharacter : public ACharacter
 {
     GENERATED_BODY()
@@ -28,10 +28,15 @@ protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<UCameraComponent> FollowCamera;
 
-    UPROPERTY(EditDefaultsOnly, Category="Character|Imported Asset")
-    TObjectPtr<USkeletalMesh> HeroMeshAsset;
-    UPROPERTY(EditDefaultsOnly, Category="Character|Imported Asset")
-    TSubclassOf<UAnimInstance> HeroAnimationClass;
+    // Configure these soft paths after importing a licensed character into Content/Characters/Hero.
+    // Example: /Game/Characters/Hero/SK_Hero.SK_Hero
+    UPROPERTY(Config, EditDefaultsOnly, Category="Character|Imported Asset")
+    TSoftObjectPtr<USkeletalMesh> HeroMeshAsset;
+
+    // Example: /Game/Characters/Hero/ABP_Hero.ABP_Hero_C
+    UPROPERTY(Config, EditDefaultsOnly, Category="Character|Imported Asset")
+    TSoftClassPtr<UAnimInstance> HeroAnimationClass;
+
     UPROPERTY(EditDefaultsOnly, Category="Character|Imported Asset")
     FTransform HeroMeshRelativeTransform = FTransform(FRotator(0.0f, -90.0f, 0.0f), FVector(0.0f, 0.0f, -96.0f), FVector(1.0f));
 
