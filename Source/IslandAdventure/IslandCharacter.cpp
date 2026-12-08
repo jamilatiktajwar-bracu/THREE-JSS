@@ -58,8 +58,6 @@ void AIslandCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     PlayerInputComponent->BindAxis("LookUp", this, &AIslandCharacter::LookUp);
     PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
     PlayerInputComponent->BindAction("Jump", IE_Released, this, &ACharacter::StopJumping);
-    PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AIslandCharacter::StartSprint);
-    PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AIslandCharacter::StopSprint);
 }
 
 void AIslandCharacter::MoveForward(float Value)
