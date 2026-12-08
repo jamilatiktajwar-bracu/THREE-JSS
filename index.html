@@ -209,6 +209,13 @@ body.photoMode #uiMenuToggle{opacity:0;pointer-events:none}
  .stats{top:46px}.mission{top:46px}
 }
 
+
+/* MOBILE JOYSTICK INPUT FIX */
+#movePad{display:none;grid-template:none!important;place-items:center!important;align-content:center!important;justify-content:center!important;touch-action:none!important;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
+#movePad .stickBase{width:138px;height:138px;max-width:100%;max-height:100%;touch-action:none!important;pointer-events:auto;user-select:none;-webkit-user-select:none}
+#movePad .stickKnob{pointer-events:none;touch-action:none;will-change:transform}
+@media(max-width:700px){#movePad{display:grid!important;width:150px;height:150px;z-index:30}.pad{touch-action:none!important}}
+@media(max-height:520px) and (orientation:landscape){#movePad{width:122px;height:122px}#movePad .stickBase{width:112px;height:112px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
 <body><div id="stage"></div><div id="bossNotice" class="bossNotice"></div><div class="upgradeBar"><button id="photoMode">✦ PHOTO MODE</button><button id="qualityMode">◈ QUALITY: HIGH</button><button id="cameraMode">◎ CINEMATIC</button><button id="heroMode">✧ HERO: EXPLORER</button></div><div id="photoBanner">PHOTO MODE · PRESS ESC TO RETURN</div><section id="questPanel"><div class="qeyebrow">FIELD JOURNAL · ACTIVE QUEST</div><div class="qtitle" id="questTitle">The Island Awaits</div><div class="qline"><span id="questLabel">Gather golden coins</span><b id="questValue">0 / 10</b></div><div id="questProgress"><i id="questFill"></i></div><div class="qline"><span>ZONE</span><b id="questZone">PALM COVE</b></div></section><div id="underwaterTint"></div><div class="hud"><div class="brand">✳ SOLSTICE</div><div class="score">GOLD COINS <b id="score">0 / 10</b></div></div>
@@ -246,4 +253,4 @@ body.photoMode #uiMenuToggle{opacity:0;pointer-events:none}
   setTimeout(function(){if(!started)show('The game module did not finish starting. Check that game.js and the Three.js CDN are reachable. If this message remains, send me a screenshot.');},12000);
 })();
 </script>
-<script type="module" src="./game.js?v=mobile-joystick15"></script></body></html>
+<script type="module" src="./game.js?v=mobile-controller-fix16"></script></body></html>
