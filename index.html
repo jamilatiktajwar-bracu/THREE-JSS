@@ -143,6 +143,37 @@ body.photoMode #uiMenuToggle{opacity:0;pointer-events:none}
  .bossHud{top:105px!important}
 }
 
+
+/* SUNLIT VILLAGE — final art direction and touch polish */
+#stage canvas{filter:saturate(1.09) contrast(1.025)}
+#uiMenuToggle{background:linear-gradient(145deg,rgba(28,72,82,.96),rgba(8,31,45,.94))!important;border-color:#ffe4b477!important;box-shadow:0 9px 30px #00131f88,inset 0 1px #ffffff35!important;transition:transform .2s,box-shadow .2s,background .2s}
+#uiMenuToggle:hover{transform:translateY(-2px);box-shadow:0 13px 34px #00131faa,0 0 0 3px #9de8d522!important}
+#uiMenuToggle:active{transform:scale(.94)}
+#uiDrawer{border-color:#ffe1b65c;box-shadow:0 28px 90px #000b,0 0 45px #65d8cd12,inset 0 1px #ffffff20}
+#uiDrawer .drawerHead{padding:2px 1px 14px;border-bottom:1px solid #ffffff17}
+#uiDrawer .drawerTitle{font-size:24px;text-shadow:0 2px 16px #ffc87835}
+#uiDrawer .drawerSection{padding:15px 0;border-top:0;border-bottom:1px solid #ffffff13}
+#uiDrawer .sectionLabel{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#a6e8d9;font-size:8px;font-weight:800;letter-spacing:.2em}
+#uiDrawer .sectionLabel:before{content:"";width:5px;height:5px;border-radius:50%;background:#ffd18a;box-shadow:0 0 10px #ffd18a99}
+#uiDrawer .drawerJourney{padding:10px 12px;border:1px solid #ffe1b52d;border-radius:15px;background:linear-gradient(135deg,#ffffff10,#ffffff04);box-shadow:inset 0 1px #ffffff12}
+#uiDrawer .drawerJourney .mission{display:flex!important;position:static!important;flex-wrap:wrap;gap:7px!important;text-align:left!important}
+#uiDrawer .drawerJourney .mission .stat{flex:1 1 100%;padding:7px 9px!important;margin:0!important;border:1px solid #ffffff12!important;border-radius:10px!important;background:#061e2a77!important;color:#c9ddd6!important;font-size:9px!important;letter-spacing:.08em}
+#uiDrawer .drawerJourney .mission .stat strong{color:#ffe0a6;font-size:10px}
+#uiDrawer .drawerActions{gap:9px}
+#uiDrawer .drawerActions button{min-height:42px;border-radius:13px!important;transition:transform .16s,filter .16s,box-shadow .16s}
+#uiDrawer button:hover{filter:brightness(1.15);box-shadow:0 8px 22px #00131f66,inset 0 1px #ffffff2c!important}
+#uiDrawer button:focus-visible,#uiMenuToggle:focus-visible{outline:2px solid #a3f1dd;outline-offset:3px}
+#uiDrawer .drawerNote{padding:10px 12px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff08;color:#c0d2cb}
+#uiDrawer::-webkit-scrollbar{width:7px}
+#uiDrawer::-webkit-scrollbar-thumb{border-radius:8px;background:#ffffff35}
+.pad button{border:1px solid #ffe7c18c!important;background:linear-gradient(145deg,#234e59d9,#0c2b3bdc)!important;color:#fff0d5!important;box-shadow:0 8px 20px #00141f77,inset 0 1px #ffffff28!important;backdrop-filter:blur(12px);transition:transform .12s,filter .12s}
+.pad button:active{transform:scale(.91);filter:brightness(1.25)}
+.sound{background:linear-gradient(145deg,#204b57ed,#0d2c3ced)!important;color:#ffefd5!important;box-shadow:0 8px 24px #00141f66,inset 0 1px #ffffff20!important}
+#bossHud{border-color:#ffcc986b;box-shadow:0 9px 30px #250d1c88,0 0 25px #ff765b1c,inset 0 1px #ffffff18}
+#questPanel{background:linear-gradient(145deg,rgba(10,47,57,.88),rgba(10,29,43,.82));border-color:#ffe1b66a}
+@media(max-width:700px){#stage canvas{filter:saturate(1.06)}#uiDrawer .drawerSection{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){#uiMenuToggle,.pad button,#uiDrawer button{transition:none!important}}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
 <body><div id="stage"></div><div id="bossNotice" class="bossNotice"></div><div class="upgradeBar"><button id="photoMode">✦ PHOTO MODE</button><button id="qualityMode">◈ QUALITY: HIGH</button><button id="cameraMode">◎ CINEMATIC</button><button id="heroMode">✧ HERO: EXPLORER</button></div><div id="photoBanner">PHOTO MODE · PRESS ESC TO RETURN</div><section id="questPanel"><div class="qeyebrow">FIELD JOURNAL · ACTIVE QUEST</div><div class="qtitle" id="questTitle">The Island Awaits</div><div class="qline"><span id="questLabel">Gather golden coins</span><b id="questValue">0 / 10</b></div><div id="questProgress"><i id="questFill"></i></div><div class="qline"><span>ZONE</span><b id="questZone">PALM COVE</b></div></section><div id="underwaterTint"></div><div class="hud"><div class="brand">✳ SOLSTICE</div><div class="score">GOLD COINS <b id="score">0 / 10</b></div></div>
