@@ -21,7 +21,6 @@ void AIslandPropActor::OnConstruction(const FTransform& Transform)
     {
         if (MaterialOverrides[Index]) Mesh->SetMaterial(Index, MaterialOverrides[Index]);
     }
-    Mesh->SetCollisionEnabled(CollisionMode);
+    Mesh->SetCollisionEnabled(CollisionMode.GetValue());
     Mesh->SetCastShadow(bCastDynamicShadow);
-    Mesh->bUseDefaultCollision = true;
 }
