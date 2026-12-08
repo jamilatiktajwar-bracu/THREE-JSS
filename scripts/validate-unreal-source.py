@@ -45,6 +45,11 @@ for setting in (
 input_ini = (ROOT / "Config/DefaultInput.ini").read_text(encoding="utf-8")
 assert "bAlwaysShowTouchInterface=True" in input_ini
 assert "DefaultVirtualJoysticks.DefaultVirtualJoysticks" in input_ini
+assert 'ActionName="Sprint"' not in input_ini, "Sprint control should remain hidden/disabled"
+character_cpp = (ROOT / "Source/IslandAdventure/IslandCharacter.cpp").read_text(encoding="utf-8")
+character_h = (ROOT / "Source/IslandAdventure/IslandCharacter.h").read_text(encoding="utf-8")
+assert "StartSprint" not in character_cpp + character_h
+assert "StopSprint" not in character_cpp + character_h
 
 apk_workflow_path = ROOT / ".github/workflows/unreal-56-android-apk.yml"
 assert apk_workflow_path.is_file(), "Missing manual Android packaging workflow"
