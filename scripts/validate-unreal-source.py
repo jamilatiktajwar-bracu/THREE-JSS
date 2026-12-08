@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Small repository-side sanity checks; this does not compile Unreal C++."""
+"""Repository sanity checks only; this does not compile Unreal C++ or build an APK."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 project = json.loads((ROOT / "IslandAdventure.uproject").read_text(encoding="utf-8"))
-assert project.get("EngineAssociation") == "5.6"
+assert project.get("EngineAssociation") == "5.6", "Project must target Unreal 5.6"
 assert any(module.get("Name") == "IslandAdventure" for module in project.get("Modules", []))
+assert any(
+    plugin.get("Name") == "ProceduralMeshComponent" and plugin.get("Enabled") is True
+    for plugin in project.get("Plugins", [])
+), "ProceduralMeshComponent plugin must be enabled"
 
 required = [
     "Source/IslandAdventure.Target.cs",
@@ -28,5 +32,31 @@ for header in (ROOT / "Source/IslandAdventure").glob("*.h"):
         include_lines = [i for i, line in enumerate(lines) if line.startswith("#include")]
         assert include_lines[-1] == generated[0], f"{header}: generated include must be last"
 
-print("Unreal project descriptor and source-layout checks passed.")
-print("NOTE: UnrealBuildTool compilation, editor launch, rendering and Android packaging are NOT tested.")
+engine_ini = (ROOT / "Config/DefaultEngine.ini").read_text(encoding="utf-8")
+for setting in (
+    "PackageName=com.islandadventure.mobile",
+    "MinSDKVersion=26",
+    "TargetSDKVersion=35",
+    "bBuildForArm64=True",
+    "Orientation=Landscape",
+):
+    assert setting in engine_ini, f"Missing Android setting: {setting}"
+
+input_ini = (ROOT / "Config/DefaultInput.ini").read_text(encoding="utf-8")
+assert "bAlwaysShowTouchInterface=True" in input_ini
+assert "DefaultVirtualJoysticks.DefaultVirtualJoysticks" in input_ini
+
+apk_workflow_path = ROOT / ".github/workflows/unreal-56-android-apk.yml"
+assert apk_workflow_path.is_file(), "Missing manual Android packaging workflow"
+apk_workflow = apk_workflow_path.read_text(encoding="utf-8")
+for requirement in (
+    "workflow_dispatch:",
+    "ue56-android",
+    "Turnkey -command=VerifySdk -platform=Android",
+    "BuildCookRun",
+    "actions/upload-artifact@v4",
+):
+    assert requirement in apk_workflow, f"APK workflow missing: {requirement}"
+
+print("Unreal project descriptor, source layout, Android config and packaging workflow checks passed.")
+print("NOTE: This does NOT test UnrealBuildTool compilation, editor launch, rendering, SDK validity, or APK packaging.")
