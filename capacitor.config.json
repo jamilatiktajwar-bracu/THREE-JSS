@@ -1,0 +1,8 @@
+{
+  "appId": "com.solstice.islandadventure",
+  "appName": "Solstice Island Adventure",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
