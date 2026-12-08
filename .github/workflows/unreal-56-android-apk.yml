@@ -1,0 +1,56 @@
+name: Unreal Engine 5.6 Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_configuration:
+        description: Android build configuration
+        required: true
+        type: choice
+        options: [Development, Shipping]
+        default: Development
+
+permissions:
+  contents: read
+
+jobs:
+  android-apk:
+    runs-on: [self-hosted, Windows, X64, ue56]
+    timeout-minutes: 180
+    steps:
+      - name: Checkout Unreal project
+        uses: actions/checkout@v4
+        with:
+          ref: unreal-cpp-migration
+          lfs: true
+      - name: Locate Unreal Engine 5.6
+        shell: pwsh
+        run: |
+          $EngineRoot = $env:UE_ROOT
+          if (-not $EngineRoot) { $EngineRoot = 'C:\Program Files\Epic Games\UE_5.6' }
+          $RunUAT = Join-Path $EngineRoot 'Engine\Build\BatchFiles\RunUAT.bat'
+          if (-not (Test-Path $RunUAT)) { throw 'UE 5.6 RunUAT.bat not found. Set UE_ROOT.' }
+          'UE_ROOT=' + $EngineRoot | Out-File -FilePath $env:GITHUB_ENV -Append
+          'UE_RUNUAT=' + $RunUAT | Out-File -FilePath $env:GITHUB_ENV -Append
+          & (Join-Path $EngineRoot 'Engine\Binaries\Win64\UnrealEditor.exe') -version
+      - name: Verify Android toolchain
+        shell: pwsh
+        run: |
+          & $env:UE_RUNUAT Turnkey -command=VerifySdk -platform=Android
+          if ($LASTEXITCODE -ne 0) { throw 'Android SDK verification failed. Install the UE 5.6 recommended SDK, NDK and JDK.' }
+      - name: Package Android APK
+        shell: pwsh
+        run: |
+          $Project = Join-Path $env:GITHUB_WORKSPACE 'IslandAdventure.uproject'
+          $Archive = Join-Path $env:GITHUB_WORKSPACE 'Artifacts\Android'
+          New-Item -ItemType Directory -Force -Path $Archive | Out-Null
+          & $env:UE_RUNUAT BuildCookRun "-project=$Project" -noP4 -platform=Android "-clientconfig=${{ inputs.build_configuration }}" -cook -build -stage -pak -package -archive "-archivedirectory=$Archive" -utf8output
+          if ($LASTEXITCODE -ne 0) { throw "Android package failed with exit code $LASTEXITCODE" }
+      - name: Upload APK and package output
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: IslandAdventure-Android-${{ inputs.build_configuration }}
+          path: Artifacts/Android/
+          if-no-files-found: error
+          retention-days: 14
