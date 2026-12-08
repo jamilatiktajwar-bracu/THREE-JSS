@@ -279,6 +279,26 @@ body.photoMode #uiMenuToggle{opacity:0;pointer-events:none}
  #attack{bottom:8px!important}#dash{bottom:60px!important}#sprint{bottom:112px!important}#dive{bottom:164px!important}#boat{bottom:216px!important}
  .upgradeBar{bottom:8px!important;max-width:35vw!important}
 }
+
+/* FIX: keep gameplay actions on the actual play surface, not inside the hidden menu */
+#touchActions{position:fixed;z-index:15;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:8px;pointer-events:none}
+#touchActions .sound{position:relative!important;inset:auto!important;display:block!important;width:78px;min-height:44px;padding:9px 7px;border-radius:13px!important;font-size:9px;line-height:1.15;white-space:normal;pointer-events:auto;box-shadow:0 7px 20px #00131f88,inset 0 1px #ffffff24}
+#touchActions #attack{background:linear-gradient(145deg,#a9534e,#713b43)!important;color:#fff2e4!important}
+#touchActions #dive{background:linear-gradient(145deg,#378e9d,#1b5668)!important;color:#efffff!important}
+#touchActions #boat{background:linear-gradient(145deg,#d4a65c,#88613e)!important;color:#fff7e8!important}
+#touchActions #dash{background:linear-gradient(145deg,#80dfd6,#347d83)!important;color:#092f3b!important}
+#touchActions #sprint{background:linear-gradient(145deg,#f1d18a,#bd8b4f)!important;color:#44301f!important}
+#uiDrawer #sound{position:static!important;width:100%;margin-top:8px}
+@media(max-width:700px){
+ #touchActions{right:max(10px,env(safe-area-inset-right));bottom:max(13px,env(safe-area-inset-bottom));gap:7px}
+ #touchActions .sound{width:68px;min-height:43px;padding:8px 5px;font-size:8px;border-radius:12px!important}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #touchActions{right:8px;bottom:8px;flex-direction:row;gap:6px}
+ #touchActions .sound{width:62px;min-height:38px;padding:6px 4px;font-size:7px}
+ #lookPad{width:82px;height:82px}
+}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
 <body><div id="stage"></div><div id="bossNotice" class="bossNotice"></div><div class="upgradeBar"><button id="photoMode">✦ PHOTO MODE</button><button id="qualityMode">◈ QUALITY: HIGH</button><button id="cameraMode">◎ CINEMATIC</button><button id="heroMode">✧ HERO: EXPLORER</button></div><div id="photoBanner">PHOTO MODE · PRESS ESC TO RETURN</div><section id="questPanel"><div class="qeyebrow">FIELD JOURNAL · ACTIVE QUEST</div><div class="qtitle" id="questTitle">The Island Awaits</div><div class="qline"><span id="questLabel">Gather golden coins</span><b id="questValue">0 / 10</b></div><div id="questProgress"><i id="questFill"></i></div><div class="qline"><span>ZONE</span><b id="questZone">PALM COVE</b></div></section><div id="underwaterTint"></div><div class="hud"><div class="brand">✳ SOLSTICE</div><div class="score">GOLD COINS <b id="score">0 / 10</b></div></div>
