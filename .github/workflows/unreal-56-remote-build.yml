@@ -1,0 +1,65 @@
+name: Unreal Engine 5.6 remote build
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Build configuration
+        required: true
+        type: choice
+        options:
+          - Development
+          - DebugGame
+        default: Development
+
+permissions:
+  contents: read
+
+jobs:
+  build-editor:
+    # Requires a Windows self-hosted runner with a licensed UE 5.6 installation.
+    runs-on: [self-hosted, Windows, X64, ue56]
+    timeout-minutes: 120
+    steps:
+      - name: Checkout Unreal branch
+        uses: actions/checkout@v4
+        with:
+          ref: unreal-cpp-migration
+          lfs: true
+
+      - name: Locate Unreal Engine 5.6
+        shell: pwsh
+        run: |
+          $EngineRoot = $env:UE_ROOT
+          if (-not $EngineRoot) {
+            $EngineRoot = "C:\Program Files\Epic Games\UE_5.6"
+          }
+          $BuildBat = Join-Path $EngineRoot "Engine\Build\BatchFiles\Build.bat"
+          if (-not (Test-Path $BuildBat)) {
+            throw "UE 5.6 Build.bat not found. Set UE_ROOT on this runner to the UE_5.6 installation directory."
+          }
+          "UE_ROOT=$EngineRoot" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "UE_BUILD_BAT=$BuildBat" | Out-File -FilePath $env:GITHUB_ENV -Append
+          & "$EngineRoot\Engine\Binaries\Win64\UnrealEditor.exe" -version
+
+      - name: Build IslandAdventureEditor
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "$env:GITHUB_WORKSPACE\BuildLogs" | Out-Null
+          $Log = "$env:GITHUB_WORKSPACE\BuildLogs\IslandAdventureEditor.log"
+          $Project = "$env:GITHUB_WORKSPACE\IslandAdventure.uproject"
+          & $env:UE_BUILD_BAT IslandAdventureEditor Win64 ${{ inputs.configuration }} "-Project=$Project" -WaitMutex -NoHotReloadFromIDE *> $Log
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content $Log -Tail 160
+            throw "Unreal Editor target build failed with exit code $LASTEXITCODE"
+          }
+          Get-Content $Log -Tail 60
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unreal-56-editor-build-log
+          path: BuildLogs/
+          if-no-files-found: ignore
+          retention-days: 14
