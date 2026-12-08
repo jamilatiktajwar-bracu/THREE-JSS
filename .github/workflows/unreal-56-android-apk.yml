@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   android-apk:
-    runs-on: [self-hosted, Windows, X64, ue56]
+    runs-on: [self-hosted, Windows, X64, ue56-android]
     timeout-minutes: 180
     steps:
       - name: Checkout Unreal project
