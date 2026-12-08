@@ -24,13 +24,33 @@ const motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({size:.27,map:new 
 const seaGlint=new THREE.PointLight(0x62e4dc,.8,10);seaGlint.position.set(3,-.2,4);scene.add(seaGlint);
 
 const island=new THREE.Group();scene.add(island);
-const base=new THREE.Mesh(new THREE.CylinderGeometry(5.2,4.1,1.9,16,2),mat(0x59483d));base.position.y=-.36;base.castShadow=true;base.receiveShadow=true;island.add(base);
+// High-detail sculpted island cliffs: smooth silhouette with layered, irregular rock strata
+const cliffGeo=new THREE.CylinderGeometry(4.1,5.2,1.9,96,12);
+{const p=cliffGeo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,x),radial=1+.018*Math.sin(a*7+.4)+.012*Math.sin(a*13+1.7)+.008*Math.cos(a*19);const vertical=(y+0.95)/1.9;p.setX(i,x*radial);p.setZ(i,z*radial);p.setY(i,y+.035*Math.sin(a*5)*vertical)}cliffGeo.computeVertexNormals()}
+const cliffMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.96,vertexColors:true});
+{const colors=[],p=cliffGeo.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),shade=THREE.MathUtils.clamp(.72+(y+1.3)*.16,0,1);colors.push(.38*shade,.34*shade,.29*shade)}cliffGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3))}
+const base=new THREE.Mesh(cliffGeo,cliffMat);base.position.y=-.36;base.castShadow=true;base.receiveShadow=true;island.add(base);
 const grass=new THREE.Mesh(new THREE.CylinderGeometry(5.16,5.16,.3,16),new THREE.MeshStandardMaterial({map:grassTex,color:0xffffff,roughness:1}));grass.position.y=.63;grass.receiveShadow=true;island.add(grass);
 const beach=new THREE.Mesh(new THREE.CylinderGeometry(5.2,5.2,.17,16),new THREE.MeshStandardMaterial({map:sandTex,color:0xffffff,roughness:1}));beach.position.y=.47;beach.receiveShadow=true;island.add(beach);
 // Thin, irregular-looking surf line around the island's sandy edge
 const surfMat=new THREE.MeshStandardMaterial({color:0xe5e3c5,roughness:.42,transparent:true,opacity:.72});const surf=new THREE.Mesh(new THREE.TorusGeometry(5.17,.055,5,96),surfMat);surf.rotation.x=Math.PI/2;surf.position.y=.565;island.add(surf);
 const innerFoamMat=new THREE.MeshBasicMaterial({color:0xf7e9cf,transparent:true,opacity:.22,depthWrite:false});
 const innerFoam=new THREE.Mesh(new THREE.TorusGeometry(5.08,.018,4,96),innerFoamMat);innerFoam.rotation.x=Math.PI/2;innerFoam.position.y=.575;island.add(innerFoam);
+// Cinematic shoreline detail: broken foam ribbons, wet sand glints and layered coastal boulders
+const shoreFoamMat=new THREE.MeshBasicMaterial({color:0xf4fff0,transparent:true,opacity:.38,depthWrite:false});
+for(let i=0;i<18;i++){const a=i*Math.PI*2/18,start=5.02+(i%3)*.035,len=.22+(i%4)*.12;const arc=new THREE.Mesh(new THREE.TorusGeometry(start,.018,4,18,len),shoreFoamMat);arc.rotation.x=Math.PI/2;arc.rotation.z=a;arc.position.set(Math.cos(a)*.025,.59,Math.sin(a)*.025);island.add(arc)}
+const wetSandMat=new THREE.MeshStandardMaterial({color:0x9dbea8,roughness:.28,metalness:.08,transparent:true,opacity:.22});
+for(let i=0;i<34;i++){const a=i*2.399,r=4.78+(i%5)*.045,glint=new THREE.Mesh(new THREE.SphereGeometry(.045+(i%3)*.012,8,6),wetSandMat);glint.scale.set(1,.12,.65);glint.position.set(Math.cos(a)*r,.575,Math.sin(a)*r);island.add(glint)}
+// Sculpted rock clusters with smaller talus stones at the waterline
+const cliffRockMats=[mat(0x62584d,.98),mat(0x817365,.96),mat(0x4c514c,.98)];
+for(let i=0;i<22;i++){const a=i*2.399,r=4.95+(i%3)*.11,size=.12+(i%4)*.045;const b=new THREE.Mesh(new THREE.DodecahedronGeometry(size,1),cliffRockMats[i%3]);b.position.set(Math.cos(a)*r,.12+(i%3)*.055,Math.sin(a)*r);b.rotation.set(a*.4,a,a*.2);b.scale.set(1.2,.8,.9);b.castShadow=true;b.receiveShadow=true;island.add(b)}
+// Low ground-cover clumps break up the flat grass surface without heavy geometry
+const groundLeafMats=[mat(0x47734b,.98),mat(0x6e9255,.98),mat(0x87985b,.98)];
+const grassTuftGeo=new THREE.ConeGeometry(.075,.22,5);
+for(let i=0;i<76;i++){const a=i*2.399,r=1.2+(i%11)*.31,tuft=new THREE.Group();for(let j=0;j<3;j++){const blade=new THREE.Mesh(grassTuftGeo,groundLeafMats[(i+j)%3]);blade.position.set((j-1)*.055,.105,((j%2)-.5)*.055);blade.rotation.z=(j-1)*.28;tuft.add(blade)}tuft.position.set(Math.cos(a)*r,.79,Math.sin(a)*r);tuft.rotation.y=a;island.add(tuft)}
+// A few sunlit tropical broadleaf plants near the path
+const broadLeafMat=mat(0x3d8057,.84);
+for(let i=0;i<8;i++){const a=i*2.4,r=2.35+(i%3)*.42,plant=new THREE.Group();for(let j=0;j<5;j++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.16,10,7),broadLeafMat);leaf.scale.set(.42,.16,1.05);leaf.position.set(Math.cos(j*Math.PI*2/5)*.2,.2,Math.sin(j*Math.PI*2/5)*.2);leaf.rotation.y=j*Math.PI*2/5;leaf.rotation.x=-.2;plant.add(leaf)}plant.position.set(Math.cos(a)*r,.79,Math.sin(a)*r);plant.rotation.y=a;island.add(plant)}
 
 const path=new THREE.Mesh(new THREE.CylinderGeometry(.48,.72,.025,12),new THREE.MeshStandardMaterial({map:sandTex,color:0xe8c992,roughness:1}));path.scale.set(1,1,3.5);path.position.set(.05,.79,1.05);path.rotation.y=-.25;island.add(path);
 function tree(x,z,s=1){const g=new THREE.Group();g.position.set(x,.77,z);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.08,.15,.72,7),mat(0x69452e));trunk.position.y=.34;trunk.castShadow=true;g.add(trunk);for(let i=0;i<3;i++){const cone=new THREE.Mesh(new THREE.ConeGeometry(.62-i*.13,1.25,7),mat(i===0?0x315c49:0x3e7652));cone.position.y=.78+i*.45;cone.rotation.y=i*.4;cone.castShadow=true;g.add(cone)}g.scale.setScalar(s);island.add(g)}
