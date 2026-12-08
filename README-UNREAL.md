@@ -8,7 +8,7 @@ This is a separate native Unreal project. The original Three.js game and GitHub 
 - Ocean mesh component with configurable material slot and no collision
 - Directional sun, Sky Atmosphere, Sky Light, coastal height fog and post-process foundation
 - Runtime world creation moved out of `InitGame` into the play lifecycle; GameMode now respects a placed PlayerStart and creates a fallback start if none exists
-- Third-person CharacterMovementComponent, blocking capsule, camera boom collision/lag, jump and sprint
+- Third-person CharacterMovementComponent, blocking capsule, camera boom collision/lag and jump; sprint is intentionally removed from the playable controls
 - Movement direction is yaw-relative so looking up/down does not tilt walking direction
 - Exposed skeletal-mesh and Animation Blueprint slots for an imported hero
 - Reusable `AIslandPropActor` with material overrides, collision and shadow settings; authored simple collision is preferred, bounds fallback is used only when needed
@@ -36,7 +36,7 @@ The terrain and ocean still use Unreal's default surface material until proper m
 4. Create PBR materials using Base Color, Normal, Roughness and (where appropriate) Metallic maps. Assign them to the Terrain Material and Ocean Material fields on the world actor.
 5. Import environment FBX assets into `Content/Environment`. Place `AIslandPropActor` instances and assign each Static Mesh Asset and Material Overrides.
 6. Configure mesh LODs, collision complexity and shadow casting. Use Nanite only on supported desktop targets; do not assume it is available on every Android device.
-7. Build a UMG touch HUD with a left virtual joystick and right-side camera-look region. Bind it to the character movement/look input; the current C++ input mappings are keyboard/mouse foundations, not a completed mobile HUD.
+7. The project currently enables Unreal’s built-in virtual joystick interface for touch movement. A polished custom UMG HUD and a dedicated right-side camera-look region are still not implemented; do not treat the default joystick overlay as a finished mobile control layout.
 
 ## Build requirements
 1. Install Unreal Engine 5.6 and Visual Studio 2022 with the Game development with C++ workload.
