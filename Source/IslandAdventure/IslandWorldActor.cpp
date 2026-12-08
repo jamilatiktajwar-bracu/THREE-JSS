@@ -13,7 +13,13 @@ AIslandWorldActor::AIslandWorldActor()
     PrimaryActorTick.bCanEverTick = false;
     Terrain = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("IslandTerrain"));
     SetRootComponent(Terrain);
-    Terrain->bUseAsyncCooking = true;
+    // Build collision synchronously so the pawn cannot fall through the island
+    // during the first frames while async collision cooking is still pending.
+    Terrain->bUseAsyncCooking = false;
+    Terrain->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+    Terrain->SetCollisionObjectType(ECC_WorldStatic);
+    Terrain->SetCollisionResponseToAllChannels(ECR_Block);
+    Terrain->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 
     Ocean = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("OceanSurface"));
     Ocean->SetupAttachment(RootComponent);
@@ -87,8 +93,6 @@ void AIslandWorldActor::BuildTerrain()
             const float Z = FMath::Max(-90.0f, Elevation);
             Vertices.Add(FVector(PX, PY, Z));
             UVs.Add(FVector2D(static_cast<float>(X) / N * 8.0f, static_cast<float>(Y) / N * 8.0f));
-
-            // Vertex channels provide useful masks for a custom landscape material.
             const float BeachMask = 1.0f - FMath::Clamp((Z + 35.0f) / 180.0f, 0.0f, 1.0f);
             const float HeightMask = FMath::Clamp(Z / FMath::Max(1.0f, TerrainHeight), 0.0f, 1.0f);
             Colors.Add(FLinearColor(BeachMask, HeightMask, 1.0f - BeachMask, 1.0f));
@@ -127,6 +131,8 @@ void AIslandWorldActor::BuildTerrain()
     Terrain->SetMaterial(0, TerrainMaterial ? TerrainMaterial.Get() : UMaterial::GetDefaultMaterial(MD_Surface));
     Terrain->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
     Terrain->SetCollisionObjectType(ECC_WorldStatic);
+    Terrain->SetCollisionResponseToAllChannels(ECR_Block);
+    Terrain->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 }
 
 void AIslandWorldActor::BuildOcean()
@@ -142,7 +148,6 @@ void AIslandWorldActor::BuildOcean()
     TArray<FVector2D> UVs = {FVector2D(0, 0), FVector2D(16, 0), FVector2D(0, 16), FVector2D(16, 16)};
     TArray<FLinearColor> Colors(4, FLinearColor(0.018f, 0.20f, 0.25f, 1.0f));
     TArray<FProcMeshTangent> Tangents;
-
     Ocean->ClearAllMeshSections();
     Ocean->CreateMeshSection_LinearColor(0, Vertices, Triangles, Normals, UVs, Colors, Tangents, false);
     Ocean->SetMaterial(0, OceanMaterial ? OceanMaterial.Get() : UMaterial::GetDefaultMaterial(MD_Surface));
@@ -152,8 +157,5 @@ void AIslandWorldActor::BuildOcean()
 
 void AIslandWorldActor::ConfigureAtmosphere()
 {
-    if (SkyLight && GetWorld() && GetWorld()->IsGameWorld())
-    {
-        SkyLight->RecaptureSky();
-    }
+    if (SkyLight && GetWorld() && GetWorld()->IsGameWorld()) SkyLight->RecaptureSky();
 }
