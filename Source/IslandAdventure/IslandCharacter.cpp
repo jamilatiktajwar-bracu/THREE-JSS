@@ -80,5 +80,3 @@ void AIslandCharacter::MoveRight(float Value)
 
 void AIslandCharacter::Turn(float Value) { AddControllerYawInput(Value); }
 void AIslandCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
-void AIslandCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
-void AIslandCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
