@@ -7,6 +7,7 @@
 #include "GameFramework/Controller.h"
 #include "Components/InputComponent.h"
 #include "Animation/AnimInstance.h"
+#include "Engine/SkeletalMesh.h"
 
 AIslandCharacter::AIslandCharacter()
 {
@@ -44,8 +45,25 @@ AIslandCharacter::AIslandCharacter()
 void AIslandCharacter::OnConstruction(const FTransform& Transform)
 {
     Super::OnConstruction(Transform);
-    if (HeroMeshAsset) GetMesh()->SetSkeletalMesh(HeroMeshAsset);
-    if (HeroAnimationClass) GetMesh()->SetAnimInstanceClass(HeroAnimationClass);
+
+    // Soft references let the imported hero be selected from DefaultGame.ini without
+    // hard-coding an asset that does not exist in the source-only repository.
+    if (!HeroMeshAsset.IsNull())
+    {
+        if (USkeletalMesh* LoadedMesh = HeroMeshAsset.LoadSynchronous())
+        {
+            GetMesh()->SetSkeletalMesh(LoadedMesh);
+        }
+    }
+
+    if (!HeroAnimationClass.IsNull())
+    {
+        if (UClass* LoadedAnimClass = HeroAnimationClass.LoadSynchronous())
+        {
+            GetMesh()->SetAnimInstanceClass(LoadedAnimClass);
+        }
+    }
+
     GetMesh()->SetRelativeTransform(HeroMeshRelativeTransform);
 }
 
