@@ -206,7 +206,7 @@ function addFittedAsset(url,parent,position,height,rotation=0){
   const factor=height/Math.max(.001,size.y),center=box.getCenter(new THREE.Vector3());model.scale.setScalar(factor);
   model.position.set(position[0]-center.x*factor,position[1]-box.min.y*factor,position[2]-center.z*factor);model.rotation.y=rotation;
   tuneImportedModel(model);parent.add(model);importedAssetStatus.nature++;
- },undefined,()=>console.info('Optional island prop unavailable:',url));
+ },undefined,()=>window.console.info('Optional island prop unavailable:',url));
 }
 // CC0 rigged adventurer. It has real skinning and Idle/Walk/Run clips.
 importedAssetLoader.load('https://gobkit.com/freebies/human003/Scout.glb',gltf=>{
@@ -223,7 +223,7 @@ importedAssetLoader.load('https://gobkit.com/freebies/human003/Scout.glb',gltf=>
  const idle=heroActions.idle||gltf.animations[0]&&heroMixer.clipAction(gltf.animations[0]);
  if(idle){idle.reset().fadeIn(.2).play();heroActiveAction=idle}
  heroModelReady=true;importedAssetStatus.hero=true;
-},undefined,()=>console.info('Rigged explorer unavailable; original playable character remains visible.'));
+},undefined,()=>window.console.info('Rigged explorer unavailable; original playable character remains visible.'));
 
 // Real CC0 tropical environment props: cliffs and shoreline rocks, deliberately spaced.
 addFittedAsset('https://gobkit.com/freebies/environment/Cliff001.glb',island,[-6.45,.58,-3.8],3.9,-.35);
@@ -242,12 +242,12 @@ importedAssetLoader.load('https://cdn.mint.gg/owned-artifacts/8e3682817ae6257ad8
  placePalm(island,-5.15,.68,1.8,1.72,-.35);
  placePalm(island,5.05,.68,-1.7,1.58,1.1);
  placePalm(farIsland,-2.25,.38,1.95,1.45,.55);
-},undefined,()=>console.info('Optional CC0 palm asset unavailable; handcrafted palms remain active.'));
+},undefined,()=>window.console.info('Optional CC0 palm asset unavailable; handcrafted palms remain active.'));
 importedAssetLoader.load('https://cdn.mint.gg/owned-artifacts/66a66d41a30b6a5bd779dc4ee29fdd227531e837ae01ad8a8e3ba9b9f8fb3c6b',gltf=>{
  const resident=new THREE.Group();resident.position.set(-1.35,.78,4.55);resident.rotation.y=-.35;
  const model=gltf.scene;model.scale.setScalar(.92);tuneImportedModel(model);
  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);model.position.y-=bounds.min.y;resident.add(model);island.add(resident);importedVillager=resident;importedAssetStatus.villager=true;
-},undefined,()=>console.info('Optional CC0 villager asset unavailable; village stays playable.'));
+},undefined,()=>window.console.info('Optional CC0 villager asset unavailable; village stays playable.'));
 const player2=player.clone(true);player2.position.set(-.7,mainTerrainHeight(-.7,2.6),2.6);player2.traverse(o=>{if(o.isMesh){o.material=o.material.clone();if(o.material.color)o.material.color.offsetHSL(.42,.05,.02)}});island.add(player2);let coOp=false;const p2Keys=new Set();
 const boatModel=new THREE.Group();const hull=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1.25,4,8),mat(0x9a5738,.55));hull.rotation.x=Math.PI/2;hull.scale.set(.78,.55,1);hull.position.y=-1.08;hull.castShadow=true;boatModel.add(hull);const seat=new THREE.Mesh(new THREE.BoxGeometry(.52,.12,.45),mat(0x64422f));seat.position.set(0,-.75,0);boatModel.add(seat);const mast=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,1.25,6),mat(0x765034));mast.position.set(0,-.35,-.1);boatModel.add(mast);const sail=new THREE.Mesh(new THREE.PlaneGeometry(.75,.9),new THREE.MeshStandardMaterial({color:0xf3dfb6,side:THREE.DoubleSide,roughness:1}));sail.position.set(.02,-.28,-.08);sail.rotation.y=.08;boatModel.add(sail);boatModel.position.set(4.8,0,2.5);boatModel.visible=true;island.add(boatModel);
 const gold=new THREE.MeshStandardMaterial({color:0xffc52e,roughness:.2,metalness:.72,emissive:0x4a2500,emissiveIntensity:.2}),coins=[];
