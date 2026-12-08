@@ -234,6 +234,51 @@ body.photoMode #uiMenuToggle{opacity:0;pointer-events:none}
  #lookPad.active .lookKnob{background:linear-gradient(145deg,#fff0c5,#d1a66f)}
 }
 @media(max-height:520px) and (orientation:landscape){#lookPad{top:17%;width:78px;height:78px}#lookPad .lookKnob{width:25px;height:25px}#lookPad .lookTrack{inset:10px}#lookPad b{bottom:7px;font-size:7px}}
+
+/* SOLSTICE MOBILE REDESIGN — reduce HUD clutter and separate touch zones */
+@media(max-width:700px){
+ html,body,#stage{width:100%;height:100%;height:100dvh}
+ .hud{top:max(8px,env(safe-area-inset-top));left:10px;right:10px}
+ .brand{font-size:14px;padding:7px 10px;letter-spacing:.13em}
+ .score{font-size:9px;padding:7px 10px}
+ .score b{font-size:18px}
+ .stats{top:58px!important;left:10px!important;right:auto!important;gap:5px}
+ .stats .stat{padding:5px 8px;font-size:9px;border-radius:11px}
+ .stats .stat:nth-child(n+4){display:none!important}
+ .mission{display:none!important}
+ #weatherHud,#miniMap,#staminaHud{display:none!important}
+ #questPanel{top:104px!important;bottom:auto!important;left:10px!important;width:148px!important;padding:9px 10px!important;border-radius:13px;background:rgba(7,29,40,.66);backdrop-filter:blur(10px)}
+ #questPanel .qeyebrow{font-size:7px}
+ #questPanel .qtitle{font-size:12px;margin:4px 0 5px}
+ #questPanel .qline{font-size:8px;margin-top:4px}
+ #questProgress{margin-top:6px}
+ #movePad{left:max(12px,env(safe-area-inset-left))!important;right:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:142px!important;height:142px!important;z-index:42!important}
+ #movePad .stickBase{width:132px!important;height:132px!important;border:1px solid rgba(225,247,230,.55);border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(120,205,196,.27),rgba(7,29,42,.72) 72%);box-shadow:0 12px 32px #00111d99,inset 0 1px 12px #e1ffff24}
+ #movePad .stickKnob{width:49px!important;height:49px!important;border:1px solid #f6e3c4;background:linear-gradient(145deg,#f3e4c6,#7ca9a1);box-shadow:0 5px 14px #0008,inset 0 1px 4px #fff9}
+ #movePad .stickRing{border-color:#d8f3e83b}
+ #movePad .stickLabel{font-size:8px;letter-spacing:.22em;color:#e9f6e9a8}
+ #lookPad{top:18%!important;right:max(14px,env(safe-area-inset-right))!important;left:auto!important;width:86px!important;height:86px!important;z-index:41!important}
+ .sound{right:max(12px,env(safe-area-inset-right))!important;bottom:max(18px,env(safe-area-inset-bottom))!important;padding:10px 12px!important;font-size:9px!important;border-radius:13px!important}
+ #attack{right:max(14px,env(safe-area-inset-right))!important;bottom:max(82px,calc(env(safe-area-inset-bottom) + 82px))!important}
+ #dash{right:max(14px,env(safe-area-inset-right))!important;bottom:max(136px,calc(env(safe-area-inset-bottom) + 136px))!important}
+ #sprint{right:max(14px,env(safe-area-inset-right))!important;bottom:max(190px,calc(env(safe-area-inset-bottom) + 190px))!important}
+ #dive{right:max(14px,env(safe-area-inset-right))!important;bottom:max(244px,calc(env(safe-area-inset-bottom) + 244px))!important}
+ #boat{right:max(14px,env(safe-area-inset-right))!important;bottom:max(298px,calc(env(safe-area-inset-bottom) + 298px))!important}
+ #save,#load,#weapon{display:none!important}
+ .upgradeBar{top:auto!important;bottom:max(9px,env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%);max-width:38vw!important;opacity:.84}
+ .upgradeBar button{font-size:7px!important;padding:6px 7px!important}
+ .hint{display:none!important}
+ .bossHud{top:58px!important;width:min(260px,65vw)!important}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #questPanel{top:94px!important;width:136px!important}
+ #movePad{width:116px!important;height:116px!important;bottom:8px!important}
+ #movePad .stickBase{width:108px!important;height:108px!important}
+ #movePad .stickKnob{width:42px!important;height:42px!important}
+ #lookPad{top:14%!important;width:72px!important;height:72px!important}
+ #attack{bottom:8px!important}#dash{bottom:60px!important}#sprint{bottom:112px!important}#dive{bottom:164px!important}#boat{bottom:216px!important}
+ .upgradeBar{bottom:8px!important;max-width:35vw!important}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
 <body><div id="stage"></div><div id="bossNotice" class="bossNotice"></div><div class="upgradeBar"><button id="photoMode">✦ PHOTO MODE</button><button id="qualityMode">◈ QUALITY: HIGH</button><button id="cameraMode">◎ CINEMATIC</button><button id="heroMode">✧ HERO: EXPLORER</button></div><div id="photoBanner">PHOTO MODE · PRESS ESC TO RETURN</div><section id="questPanel"><div class="qeyebrow">FIELD JOURNAL · ACTIVE QUEST</div><div class="qtitle" id="questTitle">The Island Awaits</div><div class="qline"><span id="questLabel">Gather golden coins</span><b id="questValue">0 / 10</b></div><div id="questProgress"><i id="questFill"></i></div><div class="qline"><span>ZONE</span><b id="questZone">PALM COVE</b></div></section><div id="underwaterTint"></div><div class="hud"><div class="brand">✳ SOLSTICE</div><div class="score">GOLD COINS <b id="score">0 / 10</b></div></div>
@@ -271,4 +316,4 @@ body.photoMode #uiMenuToggle{opacity:0;pointer-events:none}
   setTimeout(function(){if(!started)show('The game module did not finish starting. Check that game.js and the Three.js CDN are reachable. If this message remains, send me a screenshot.');},12000);
 })();
 </script>
-<script type="module" src="./game.js?v=analog-camera-upgrade18"></script></body></html>
+<script type="module" src="./game.js?v=mobile-ui-overhaul19"></script></body></html>
