@@ -218,6 +218,47 @@ enrichIslandTerrain(outerIsland,3.55,.56,2.4,2);
 newIslands.forEach((entry,i)=>enrichIslandTerrain(entry.group,entry.r,.83,i*.73,i%4));
 enrichIslandTerrain(island,8.38,.79,3.1,3);
 
+/* CINEMATIC ISLAND BIOME PASS — layered cliffs, mature trees, flowers and mineral details */
+function addIslandScenicPass(group,radius,topY,seed,biome,count){
+ const bark=mat(biome===0?0x665b50:biome===1?0x594638:0x72543b,.98);
+ const canopy=[mat(biome===0?0x477c76:biome===1?0x355d43:0x6e8950,.92),mat(biome===0?0x76a99b:biome===1?0x648653:0x9cad63,.9),mat(biome===0?0x315b50:biome===1?0x294c38:0x526f43,.96)];
+ const stone=[mat(0x6e7774,.98),mat(0x92968c,.96),mat(0x4e5c59,.99)];
+ const crystal=mat(biome===0?0x8cf5ff:0xffd58b,.24,.24);
+ for(let i=0;i<count;i++){
+  const a=i*2.399+seed,rr=radius*(.22+((i*7)%9)*.061),h=1.65+((i*13)%7)*.25,tree=new THREE.Group();
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.075,.16,h,7),bark);trunk.position.y=h*.48;trunk.castShadow=true;tree.add(trunk);
+  if(biome===0){
+   for(let k=0;k<3;k++){const crown=new THREE.Mesh(new THREE.ConeGeometry(.58-k*.105,.95,7),canopy[(i+k)%3]);crown.position.y=h*.62+k*.42;crown.castShadow=true;tree.add(crown)}
+  }else{
+   for(let k=0;k<3;k++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.48+(k===1?.13:0),1),canopy[(i+k)%3]);crown.position.set(Math.sin(k*2.1)*.18,h*.72+k*.27,Math.cos(k*2.1)*.15);crown.scale.set(1,.82,1);crown.castShadow=true;tree.add(crown)}
+  }
+  tree.position.set(Math.cos(a)*rr,topY+.12,Math.sin(a)*rr);tree.rotation.y=a;tree.scale.setScalar(.82+((i*3)%5)*.09);group.add(tree);
+ }
+ // Exposed bedrock shelves and scattered angular boulders
+ for(let i=0;i<Math.max(10,count*3);i++){
+  const a=i*2.399+seed*1.7,rr=radius*(.68+((i*5)%7)*.035),sz=radius*(.035+((i*3)%5)*.012);
+  const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(sz,1),stone[i%3]);
+  rock.position.set(Math.cos(a)*rr,topY-.015+(i%3)*.025,Math.sin(a)*rr);
+  rock.rotation.set(a*.7,a,a*.31);rock.scale.set(1.5,.78,1.12);rock.castShadow=true;rock.receiveShadow=true;group.add(rock);
+ }
+ // Tiny flowering patches and a few biome-specific luminous minerals
+ const petal=mat(biome===1?0xd9e8d0:biome===0?0xb8f4ef:0xffd3a0,.72);
+ for(let i=0;i<Math.max(8,count*2);i++){
+  const a=i*2.399+seed*2,rr=radius*(.24+((i*7)%9)*.045),flower=new THREE.Group();
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,.18,5),canopy[1]);stem.position.y=.09;flower.add(stem);
+  for(let j=0;j<5;j++){const p=new THREE.Mesh(new THREE.SphereGeometry(.045,6,5),petal);p.position.set(Math.cos(j*Math.PI*.4)*.065,.19,Math.sin(j*Math.PI*.4)*.065);p.scale.set(1,.6,1);flower.add(p)}
+  const center=new THREE.Mesh(new THREE.SphereGeometry(.025,6,5),crystal);center.position.y=.2;flower.add(center);
+  flower.position.set(Math.cos(a)*rr,topY+.12,Math.sin(a)*rr);group.add(flower);
+ }
+ if(biome===0||biome===2){
+  for(let i=0;i<3;i++){const a=i*2.094+seed,cr=new THREE.Mesh(new THREE.OctahedronGeometry(radius*.075,1),crystal);cr.scale.set(.72,1.8,.72);cr.position.set(Math.cos(a)*radius*.52,topY+radius*.12,Math.sin(a)*radius*.52);cr.rotation.y=a;cr.castShadow=true;group.add(cr)}
+ }
+}
+addIslandScenicPass(island,7.55,.79,1.8,3,9);
+addIslandScenicPass(farIsland,3.25,.46,2.2,1,5);
+addIslandScenicPass(outerIsland,3.1,.56,3.2,2,5);
+newIslands.forEach((entry,i)=>addIslandScenicPass(entry.group,entry.r*.9,.83,i*1.17,i%4,4));
+
 // New landmark-rich frontier: Frostspire, Whisperwood and Sunreach
 function addFrontierLandmark(zone,kind){const stone=mat(kind===0?0x9ab7c5:kind===1?0x665743:0x94704a,.82,.18),glow=new THREE.MeshStandardMaterial({color:kind===0?0x8cf5ff:kind===1?0x83df9a:0xffd58b,emissive:kind===0?0x2acde8:kind===1?0x176b3b:0xc77822,emissiveIntensity:1.65,roughness:.24});if(kind===0){for(let i=0;i<5;i++){const a=i*Math.PI*2/5,p=new THREE.Mesh(new THREE.ConeGeometry(.42+(i%2)*.16,2.2+(i%3)*.65,6),glow);p.position.set(Math.cos(a)*1.45,1.55,Math.sin(a)*1.45);p.rotation.z=(i%2?.12:-.12);p.castShadow=true;zone.add(p)}const arch=new THREE.Mesh(new THREE.TorusGeometry(1.15,.13,8,32),stone);arch.position.set(0,1.65,-.15);arch.rotation.y=.35;zone.add(arch)}else if(kind===1){for(let i=0;i<4;i++){const a=i*Math.PI/2,col=new THREE.Mesh(new THREE.CylinderGeometry(.19,.27,2.3,8),stone);col.position.set(Math.cos(a)*1.35,1.75,Math.sin(a)*1.35);col.castShadow=true;zone.add(col)}const roof=new THREE.Mesh(new THREE.ConeGeometry(2.05,.7,4),stone);roof.position.y=3.05;roof.rotation.y=Math.PI/4;zone.add(roof);const core=new THREE.Mesh(new THREE.OctahedronGeometry(.48,1),glow);core.position.y=2.1;zone.add(core)}else{const tower=new THREE.Mesh(new THREE.CylinderGeometry(.48,.72,3.25,10),stone);tower.position.y=2.25;tower.castShadow=true;zone.add(tower);const cap=new THREE.Mesh(new THREE.ConeGeometry(.72,.8,10),stone);cap.position.y=4.25;zone.add(cap);const beacon=new THREE.PointLight(0xffc979,2.4,13,2);beacon.position.y=4.05;zone.add(beacon);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.23,12,10),glow);lamp.position.y=4.02;zone.add(lamp)}}
 addFrontierLandmark(newIslands[3].group,0);addFrontierLandmark(newIslands[4].group,1);addFrontierLandmark(newIslands[5].group,2);
