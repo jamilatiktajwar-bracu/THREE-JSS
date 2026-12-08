@@ -19,6 +19,8 @@ AIslandCharacter::AIslandCharacter()
     GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
     GetCharacterMovement()->BrakingDecelerationWalking = 1800.0f;
     GetCharacterMovement()->AirControl = 0.35f;
+    GetCharacterMovement()->JumpZVelocity = 620.0f;
+    GetCharacterMovement()->GravityScale = 1.0f;
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
@@ -26,6 +28,7 @@ AIslandCharacter::AIslandCharacter()
     CameraBoom->bUsePawnControlRotation = true;
     CameraBoom->bEnableCameraLag = true;
     CameraBoom->CameraLagSpeed = 12.0f;
+    CameraBoom->bDoCollisionTest = true;
 
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
@@ -48,13 +51,21 @@ void AIslandCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 void AIslandCharacter::MoveForward(float Value)
 {
     if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER)
-        AddMovementInput(FRotationMatrix(Controller->GetControlRotation()).GetUnitAxis(EAxis::X), Value);
+    {
+        const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
+        AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X), Value);
+    }
 }
+
 void AIslandCharacter::MoveRight(float Value)
 {
     if (Controller && FMath::Abs(Value) > KINDA_SMALL_NUMBER)
-        AddMovementInput(FRotationMatrix(Controller->GetControlRotation()).GetUnitAxis(EAxis::Y), Value);
+    {
+        const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
+        AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y), Value);
+    }
 }
+
 void AIslandCharacter::Turn(float Value) { AddControllerYawInput(Value); }
 void AIslandCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 void AIslandCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
