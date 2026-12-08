@@ -6,8 +6,9 @@
 class UStaticMeshComponent;
 class UStaticMesh;
 class UMaterialInterface;
+class UBoxComponent;
 
-/** Reusable holder for imported FBX/ glTF-converted Unreal environment assets. */
+/** Imported environment prop with a guaranteed coarse fallback collider. */
 UCLASS()
 class ISLANDADVENTURE_API AIslandPropActor : public AActor
 {
@@ -18,6 +19,9 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Prop")
     TObjectPtr<UStaticMeshComponent> Mesh;
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Prop|Collision")
+    TObjectPtr<UBoxComponent> FallbackCollider;
+
     UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="Prop|Asset")
     TObjectPtr<UStaticMesh> StaticMeshAsset;
 
@@ -26,6 +30,12 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Prop|Collision")
     TEnumAsByte<ECollisionEnabled::Type> CollisionMode = ECollisionEnabled::QueryAndPhysics;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Prop|Collision")
+    bool bUseBoundsFallbackCollider = true;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Prop|Collision", meta=(ClampMin="0.0"))
+    float ColliderPadding = 8.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Prop|Performance")
     bool bCastDynamicShadow = true;
