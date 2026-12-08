@@ -125,13 +125,7 @@ const waterBowl=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.045,32),new T
 const column=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,.62,16),whiteTrim);column.position.y=.52;fountain.add(column);
 const upperBowl=new THREE.Mesh(new THREE.CylinderGeometry(.36,.22,.12,24),fountainStone);upperBowl.position.y=.86;fountain.add(upperBowl);
 const fountainJet=new THREE.Mesh(new THREE.CylinderGeometry(.035,.055,.34,10),new THREE.MeshBasicMaterial({color:0x9ce8e1}));fountainJet.position.y=1.08;fountain.add(fountainJet);island.add(fountain);
-// A compact lookout tower creates a strong skyline landmark.
-const tower=new THREE.Group();tower.position.set(-.15,.78,-4.55);
-const towerBase=new THREE.Mesh(new THREE.CylinderGeometry(.52,.62,1.95,12),plasterMat);towerBase.position.y=.98;towerBase.castShadow=true;tower.add(towerBase);
-const towerBand=new THREE.Mesh(new THREE.CylinderGeometry(.57,.57,.13,12),whiteTrim);towerBand.position.y=1.68;tower.add(towerBand);
-const towerRoof=new THREE.Mesh(new THREE.ConeGeometry(.76,.78,8),roofTile);towerRoof.position.y=2.36;towerRoof.castShadow=true;tower.add(towerRoof);
-for(let i=0;i<4;i++){const a=i*Math.PI/2,win=new THREE.Mesh(new THREE.BoxGeometry(.18,.34,.035),windowGlass);win.position.set(Math.cos(a)*.51,1.25,Math.sin(a)*.51);win.lookAt(Math.cos(a)*2,1.25,Math.sin(a)*2);tower.add(win)}
-const beacon=new THREE.PointLight(0xffd18a,.5,8);beacon.position.y=2.3;tower.add(beacon);island.add(tower);
+// Realistic CC0 stone tower replaces the primitive lookout structure.
 // Real weathered wooden jetty GLB is loaded below.
 // Real CC0 lighthouse GLB is loaded below.
 // Player with articulated limbs and a soft ground shadow
