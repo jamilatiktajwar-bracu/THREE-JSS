@@ -1,0 +1,52 @@
+name: Unreal source validation
+
+on:
+  push:
+    branches: [unreal-cpp-migration]
+  pull_request:
+    branches: [unreal-cpp-migration]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-source:
+    name: Validate project files (not an Unreal build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Unreal project descriptor
+        run: python3 -c "import json; p=json.load(open('IslandAdventure.uproject')); assert p.get('EngineAssociation') == '5.6'; assert any(x.get('Name') == 'IslandAdventure' for x in p.get('Modules', [])); print('uproject JSON OK')"
+      - name: Validate required source files
+        run: |
+          test -f Source/IslandAdventure.Target.cs
+          test -f Source/IslandAdventureEditor.Target.cs
+          test -f Source/IslandAdventure/IslandAdventure.Build.cs
+          test -f Source/IslandAdventure/IslandAdventureGameMode.cpp
+          test -f Source/IslandAdventure/IslandCharacter.cpp
+          test -f Source/IslandAdventure/IslandWorldActor.cpp
+          test -f Source/IslandAdventure/IslandPropActor.cpp
+      - name: Validate generated-header include ordering
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for path in Path("Source/IslandAdventure").glob("*.h"):
+              text = path.read_text()
+              generated = [line for line in text.splitlines() if '.generated.h"' in line]
+              if generated:
+                  assert len(generated) == 1, f"{path}: expected one generated header include"
+                  lines = [line for line in text.splitlines() if line.startswith("#include")]
+                  assert lines[-1] == generated[0], f"{path}: generated include must be last"
+          print("generated header include order OK")
+          PY
+      - name: Validate config syntax
+        run: |
+          python3 - <<'PY'
+          import configparser
+          from pathlib import Path
+          for path in Path("Config").glob("*.ini"):
+              parser = configparser.ConfigParser(strict=False, interpolation=None)
+              parser.read(path, encoding="utf-8")
+              print(f"read {path}")
+          PY
