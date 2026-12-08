@@ -87,7 +87,7 @@ void AIslandWorldActor::BuildTerrain()
         for (int32 X=0; X<N; ++X)
         {
             const int32 A=Y*(N+1)+X, B=A+1, C=A+(N+1), D=C+1;
-            Triangles.Append({A,C,B,B,C,D});
+            Triangles.Append({A,B,C,B,D,C});
         }
     Normals.SetNum(Vertices.Num());
     for (int32 Y=0; Y<=N; ++Y)
