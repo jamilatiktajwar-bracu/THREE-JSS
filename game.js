@@ -203,8 +203,8 @@ function addFittedAsset(url,parent,position,height,rotation=0){
  importedAssetLoader.load(url,gltf=>{
   const model=gltf.scene;model.updateMatrixWorld(true);
   const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3());
-  const factor=height/Math.max(.001,size.y);model.scale.setScalar(factor);
-  model.position.set(position[0],position[1]-box.min.y*factor,position[2]);model.rotation.y=rotation;
+  const factor=height/Math.max(.001,size.y),center=box.getCenter(new THREE.Vector3());model.scale.setScalar(factor);
+  model.position.set(position[0]-center.x*factor,position[1]-box.min.y*factor,position[2]-center.z*factor);model.rotation.y=rotation;
   tuneImportedModel(model);parent.add(model);importedAssetStatus.nature++;
  },undefined,()=>console.info('Optional island prop unavailable:',url));
 }
