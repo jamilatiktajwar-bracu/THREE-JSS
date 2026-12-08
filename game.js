@@ -34,7 +34,7 @@ const cliffMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.94,vert
 cliffGeo.scale(1.62,1,1.62);const base=new THREE.Mesh(cliffGeo,cliffMat);base.position.y=-.36;base.castShadow=true;base.receiveShadow=true;island.add(base);
 const grass=new THREE.Mesh(new THREE.CylinderGeometry(8.36,8.36,.3,128,3),new THREE.MeshStandardMaterial({map:grassTex,color:0xffffff,roughness:1}));grass.position.y=.63;grass.receiveShadow=true;island.add(grass);
 grass.material.bumpMap=grassTex;grass.material.bumpScale=.035;grass.material.roughnessMap=grassTex;grass.material.needsUpdate=true;
-beach.material.bumpMap=sandTex;beach.material.bumpScale=.022;beach.material.roughnessMap=sandTex;beach.material.needsUpdate=true;
+
 // A radial, gently sculpted terrain surface replaces the perfectly flat grass top.
 function mainTerrainOffset(x,z){const r=Math.hypot(x,z),edgeFade=1-THREE.MathUtils.smoothstep(r,6.15,8.28),ridge=.145*Math.exp(-(((x+2.15)/2.15)**2+((z+3.45)/1.75)**2)),rolling=.034*Math.sin(x*1.18+z*.57)*Math.cos(z*1.07-x*.33),fine=.012*Math.sin(x*2.35+z*1.72);return (ridge+rolling+fine)*edgeFade}
 function mainTerrainHeight(x,z){return .76+mainTerrainOffset(x,z)}
@@ -44,7 +44,7 @@ for(let j=0;j<terrainSegments;j++)terrainIndices.push(0,1+(j+1)%terrainSegments,
 for(let ring=2;ring<=terrainRings;ring++){const innerStart=1+(ring-2)*terrainSegments,outerStart=1+(ring-1)*terrainSegments;for(let j=0;j<terrainSegments;j++){const n=(j+1)%terrainSegments,a=innerStart+j,d=innerStart+n,b=outerStart+j,c=outerStart+n;terrainIndices.push(a,c,b,a,d,c)}}
 const terrainGeo=new THREE.BufferGeometry();terrainGeo.setAttribute('position',new THREE.Float32BufferAttribute(terrainPositions,3));terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(terrainColors,3));terrainGeo.setIndex(terrainIndices);terrainGeo.computeVertexNormals();const terrainBump=noiseTexture('#808080',['#4d4d4d','#a0a0a0','#dedede'],256);terrainBump.repeat.set(3.8,3.8);const terrainSurface=new THREE.Mesh(terrainGeo,new THREE.MeshStandardMaterial({map:grassTex,bumpMap:terrainBump,bumpScale:.035,vertexColors:true,roughness:.97}));terrainSurface.receiveShadow=true;terrainSurface.castShadow=false;island.add(terrainSurface);
 
-const beach=new THREE.Mesh(new THREE.CylinderGeometry(8.42,8.42,.17,128,3),new THREE.MeshStandardMaterial({map:sandTex,color:0xffffff,roughness:1}));beach.position.y=.47;beach.receiveShadow=true;island.add(beach);
+const beach=new THREE.Mesh(new THREE.CylinderGeometry(8.42,8.42,.17,128,3),new THREE.MeshStandardMaterial({map:sandTex,color:0xffffff,roughness:1}));beach.position.y=.47;beach.receiveShadow=true;island.add(beach);beach.material.bumpMap=sandTex;beach.material.bumpScale=.022;beach.material.roughnessMap=sandTex;beach.material.needsUpdate=true;
 // Thin, irregular-looking surf line around the island's sandy edge
 const surfMat=new THREE.MeshStandardMaterial({color:0xe5e3c5,roughness:.42,transparent:true,opacity:.72});const surf=new THREE.Mesh(new THREE.TorusGeometry(8.39,.075,6,144),surfMat);surf.rotation.x=Math.PI/2;surf.position.y=.565;island.add(surf);
 const innerFoamMat=new THREE.MeshBasicMaterial({color:0xf7e9cf,transparent:true,opacity:.22,depthWrite:false});
