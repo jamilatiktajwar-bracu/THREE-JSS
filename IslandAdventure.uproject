@@ -1,0 +1,9 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.6",
+  "Category": "Games",
+  "Description": "Island adventure game - Unreal Engine C++ migration",
+  "Modules": [
+    { "Name": "IslandAdventure", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}
