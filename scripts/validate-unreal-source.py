@@ -22,6 +22,7 @@ required = [
     "Source/IslandAdventure/IslandTouchHUD.cpp",
     "Source/IslandAdventure/IslandWorldActor.cpp",
     "Source/IslandAdventure/IslandPropActor.cpp",
+    "scripts/Build-IslandAdventure-Android.ps1",
 ]
 for relative in required:
     assert (ROOT / relative).is_file(), f"Missing required file: {relative}"
@@ -83,6 +84,15 @@ for profile in ("[Android DeviceProfile]", "[Android_Low DeviceProfile]", "[Andr
 apk_workflow_path = ROOT / ".github/workflows/unreal-56-android-apk.yml"
 assert apk_workflow_path.is_file(), "Missing manual Android packaging workflow"
 apk_workflow = apk_workflow_path.read_text(encoding="utf-8")
+build_script = (ROOT / "scripts/Build-IslandAdventure-Android.ps1").read_text(encoding="utf-8")
+for requirement in (
+    "Turnkey -command=VerifySdk -platform=Android",
+    "BuildCookRun",
+    "-platform=Android",
+    "-archivedirectory",
+):
+    assert requirement in build_script, f"Local APK build script missing: {requirement}"
+
 for requirement in (
     "workflow_dispatch:",
     "ue56",
