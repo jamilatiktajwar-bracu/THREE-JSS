@@ -15,7 +15,7 @@ class ISLANDADVENTURE_API AIslandCharacter : public ACharacter
     GENERATED_BODY()
 public:
     AIslandCharacter();
-    virtual void BeginPlay() override;
+    virtual void PawnClientRestart() override;
     virtual void OnConstruction(const FTransform& Transform) override;
 
     // Called by the native mobile HUD. Values are normalized to -1..1.
