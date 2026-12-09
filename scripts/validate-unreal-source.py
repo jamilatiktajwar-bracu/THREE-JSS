@@ -39,7 +39,7 @@ engine_ini = (ROOT / "Config/DefaultEngine.ini").read_text(encoding="utf-8")
 for setting in (
     "PackageName=com.islandadventure.mobile",
     "MinSDKVersion=26",
-    "TargetSDKVersion=35",
+    "TargetSDKVersion=34",
     "bBuildForArm64=True",
     "Orientation=Landscape",
 ):
