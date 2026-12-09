@@ -61,6 +61,8 @@ assert "PawnClientRestart" in character_h + character_cpp, "Create mobile HUD af
 assert "FInputModeGameAndUI" in character_cpp, "Mobile HUD should use a UI-aware input mode"
 assert "RingCenterAbsolute" in touch_cpp, "Joystick input centre must follow the visible ring geometry"
 assert "MoveKnob" in touch_h + touch_cpp, "Movement joystick should have a visible responsive knob"
+assert "TouchSurface->SetVisibility(ESlateVisibility::Visible)" in touch_cpp, "Full-screen touch surface must receive touches for camera drag"
+assert "79.0f + Axis.Y * 34.0f" in touch_cpp, "Joystick knob must follow finger direction vertically"
 assert "StartSprint" not in character_cpp + character_h
 assert "StopSprint" not in character_cpp + character_h
 
