@@ -32,6 +32,9 @@ private:
     TObjectPtr<UBorder> MoveRing;
 
     UPROPERTY(Transient)
+    TObjectPtr<UBorder> MoveKnob;
+
+    UPROPERTY(Transient)
     TObjectPtr<UBorder> JumpButton;
 
     int32 MovePointer = INDEX_NONE;
