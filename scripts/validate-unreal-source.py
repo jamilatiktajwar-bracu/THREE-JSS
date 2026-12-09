@@ -18,6 +18,8 @@ required = [
     "Source/IslandAdventure/IslandAdventure.Build.cs",
     "Source/IslandAdventure/IslandAdventureGameMode.cpp",
     "Source/IslandAdventure/IslandCharacter.cpp",
+    "Source/IslandAdventure/IslandTouchHUD.h",
+    "Source/IslandAdventure/IslandTouchHUD.cpp",
     "Source/IslandAdventure/IslandWorldActor.cpp",
     "Source/IslandAdventure/IslandPropActor.cpp",
 ]
@@ -43,11 +45,18 @@ for setting in (
     assert setting in engine_ini, f"Missing Android setting: {setting}"
 
 input_ini = (ROOT / "Config/DefaultInput.ini").read_text(encoding="utf-8")
-assert "bAlwaysShowTouchInterface=True" in input_ini
-assert "DefaultVirtualJoysticks.DefaultVirtualJoysticks" in input_ini
+assert "bAlwaysShowTouchInterface=False" in input_ini
+assert "DefaultTouchInterface=None" in input_ini
 assert 'ActionName="Sprint"' not in input_ini, "Sprint control should remain hidden/disabled"
 character_cpp = (ROOT / "Source/IslandAdventure/IslandCharacter.cpp").read_text(encoding="utf-8")
 character_h = (ROOT / "Source/IslandAdventure/IslandCharacter.h").read_text(encoding="utf-8")
+touch_h = (ROOT / "Source/IslandAdventure/IslandTouchHUD.h").read_text(encoding="utf-8")
+touch_cpp = (ROOT / "Source/IslandAdventure/IslandTouchHUD.cpp").read_text(encoding="utf-8")
+build_cs = (ROOT / "Source/IslandAdventure/IslandAdventure.Build.cs").read_text(encoding="utf-8")
+assert "UMG" in build_cs and "Slate" in build_cs and "SlateCore" in build_cs
+for method in ("ApplyTouchMove", "TouchCameraLook", "TouchJumpPressed", "TouchJumpReleased"):
+    assert method in character_h + character_cpp + touch_cpp, f"Missing touch HUD bridge: {method}"
+assert "NativeOnTouchStarted" in touch_h and "NativeOnTouchMoved" in touch_h and "NativeOnTouchEnded" in touch_h
 assert "StartSprint" not in character_cpp + character_h
 assert "StopSprint" not in character_cpp + character_h
 
