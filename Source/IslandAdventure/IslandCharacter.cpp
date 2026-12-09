@@ -1,13 +1,16 @@
 #include "IslandCharacter.h"
+#include "IslandTouchHUD.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Controller.h"
+#include "GameFramework/PlayerController.h"
 #include "Components/InputComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Engine/SkeletalMesh.h"
+#include "Blueprint/UserWidget.h"
 
 AIslandCharacter::AIslandCharacter()
 {
@@ -42,28 +45,32 @@ AIslandCharacter::AIslandCharacter()
     FollowCamera->bUsePawnControlRotation = false;
 }
 
+void AIslandCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+    if (IsLocallyControlled() && GetNetMode() != NM_DedicatedServer)
+    {
+        if (APlayerController* PC = Cast<APlayerController>(GetController()))
+        {
+            TouchHUD = CreateWidget<UIslandTouchHUD>(PC, UIslandTouchHUD::StaticClass());
+            if (TouchHUD) TouchHUD->AddToViewport(20);
+        }
+    }
+}
+
 void AIslandCharacter::OnConstruction(const FTransform& Transform)
 {
     Super::OnConstruction(Transform);
-
-    // Soft references let the imported hero be selected from DefaultGame.ini without
-    // hard-coding an asset that does not exist in the source-only repository.
     if (!HeroMeshAsset.IsNull())
     {
         if (USkeletalMesh* LoadedMesh = HeroMeshAsset.LoadSynchronous())
-        {
             GetMesh()->SetSkeletalMesh(LoadedMesh);
-        }
     }
-
     if (!HeroAnimationClass.IsNull())
     {
         if (UClass* LoadedAnimClass = HeroAnimationClass.LoadSynchronous())
-        {
             GetMesh()->SetAnimInstanceClass(LoadedAnimClass);
-        }
     }
-
     GetMesh()->SetRelativeTransform(HeroMeshRelativeTransform);
 }
 
@@ -98,3 +105,20 @@ void AIslandCharacter::MoveRight(float Value)
 
 void AIslandCharacter::Turn(float Value) { AddControllerYawInput(Value); }
 void AIslandCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
+
+void AIslandCharacter::ApplyTouchMove(const FVector2D& Axis)
+{
+    if (!Controller) return;
+    const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
+    AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X), Axis.Y);
+    AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y), Axis.X);
+}
+
+void AIslandCharacter::TouchCameraLook(const FVector2D& Delta)
+{
+    AddControllerYawInput(Delta.X * 0.075f);
+    AddControllerPitchInput(-Delta.Y * 0.075f);
+}
+
+void AIslandCharacter::TouchJumpPressed() { Jump(); }
+void AIslandCharacter::TouchJumpReleased() { StopJumping(); }
