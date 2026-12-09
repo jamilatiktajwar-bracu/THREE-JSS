@@ -23,7 +23,7 @@ void UIslandTouchHUD::BuildHUD()
     // Almost-transparent full-screen surface makes empty areas receive touch input.
     UBorder* TouchSurface = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("TouchSurface"));
     TouchSurface->SetBrushColor(FLinearColor(0.0f, 0.0f, 0.0f, 0.001f));
-    TouchSurface->SetVisibility(ESlateVisibility::HitTestInvisible);
+    TouchSurface->SetVisibility(ESlateVisibility::Visible);
     UCanvasPanelSlot* SurfaceSlot = RootCanvas->AddChildToCanvas(TouchSurface);
     SurfaceSlot->SetAnchors(FAnchors(0.0f, 0.0f, 1.0f, 1.0f));
     SurfaceSlot->SetOffsets(FMargin(0.0f));
@@ -165,7 +165,7 @@ void UIslandTouchHUD::UpdateMove(const FVector2D& P)
     if (MoveKnob)
     {
         if (UCanvasPanelSlot* KnobSlot = Cast<UCanvasPanelSlot>(MoveKnob->Slot))
-            KnobSlot->SetPosition(FVector2D(79.0f + Axis.X * 34.0f, -79.0f - Axis.Y * 34.0f));
+            KnobSlot->SetPosition(FVector2D(79.0f + Axis.X * 34.0f, -79.0f + Axis.Y * 34.0f));
     }
     if (AIslandCharacter* Character = Cast<AIslandCharacter>(GetOwningPlayerPawn()))
         Character->ApplyTouchMove(FVector2D(Axis.X, -Axis.Y));
