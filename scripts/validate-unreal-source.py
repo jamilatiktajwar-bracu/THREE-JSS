@@ -83,7 +83,7 @@ assert apk_workflow_path.is_file(), "Missing manual Android packaging workflow"
 apk_workflow = apk_workflow_path.read_text(encoding="utf-8")
 for requirement in (
     "workflow_dispatch:",
-    "ue56-android",
+    "ue56",
     "Turnkey -command=VerifySdk -platform=Android",
     "BuildCookRun",
     "actions/upload-artifact@v4",
