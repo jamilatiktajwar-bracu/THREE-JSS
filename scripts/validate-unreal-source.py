@@ -57,6 +57,10 @@ assert "UMG" in build_cs and "Slate" in build_cs and "SlateCore" in build_cs
 for method in ("ApplyTouchMove", "TouchCameraLook", "TouchJumpPressed", "TouchJumpReleased"):
     assert method in character_h + character_cpp + touch_cpp, f"Missing touch HUD bridge: {method}"
 assert "NativeOnTouchStarted" in touch_h and "NativeOnTouchMoved" in touch_h and "NativeOnTouchEnded" in touch_h
+assert "PawnClientRestart" in character_h + character_cpp, "Create mobile HUD after local pawn possession"
+assert "FInputModeGameAndUI" in character_cpp, "Mobile HUD should use a UI-aware input mode"
+assert "RingCenterAbsolute" in touch_cpp, "Joystick input centre must follow the visible ring geometry"
+assert "MoveKnob" in touch_h + touch_cpp, "Movement joystick should have a visible responsive knob"
 assert "StartSprint" not in character_cpp + character_h
 assert "StopSprint" not in character_cpp + character_h
 
