@@ -45,15 +45,25 @@ AIslandCharacter::AIslandCharacter()
     FollowCamera->bUsePawnControlRotation = false;
 }
 
-void AIslandCharacter::BeginPlay()
+void AIslandCharacter::PawnClientRestart()
 {
-    Super::BeginPlay();
-    if (IsLocallyControlled() && GetNetMode() != NM_DedicatedServer)
+    Super::PawnClientRestart();
+
+    // PawnClientRestart runs after local possession, so the owning controller
+    // is available before the mobile HUD is created.
+    if (!IsLocallyControlled() || GetNetMode() == NM_DedicatedServer || TouchHUD)
+        return;
+
+    if (APlayerController* PC = Cast<APlayerController>(GetController()))
     {
-        if (APlayerController* PC = Cast<APlayerController>(GetController()))
+        TouchHUD = CreateWidget<UIslandTouchHUD>(PC, UIslandTouchHUD::StaticClass());
+        if (TouchHUD)
         {
-            TouchHUD = CreateWidget<UIslandTouchHUD>(PC, UIslandTouchHUD::StaticClass());
-            if (TouchHUD) TouchHUD->AddToViewport(20);
+            TouchHUD->AddToViewport(20);
+            FInputModeGameAndUI InputMode;
+            InputMode.SetHideCursorDuringCapture(true);
+            PC->SetInputMode(InputMode);
+            PC->bShowMouseCursor = false;
         }
     }
 }
