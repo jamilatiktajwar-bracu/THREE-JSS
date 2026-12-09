@@ -40,6 +40,8 @@ jobs:
                   assert lines[-1] == generated[0], f"{path}: generated include must be last"
           print("generated header include order OK")
           PY
+      - name: Run project-specific source checks
+        run: python3 scripts/validate-unreal-source.py
       - name: Validate config syntax
         run: |
           python3 - <<'PY'
